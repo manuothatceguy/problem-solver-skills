@@ -1,0 +1,5 @@
+interface:
+  display_name: "Calibrate"
+  short_description: "Define mind operating rules (TASTE.md) and run re-calibration"
+policy:
+  allow_implicit_invocation: false

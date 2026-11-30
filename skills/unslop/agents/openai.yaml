@@ -1,0 +1,3 @@
+interface:
+  display_name: "Unslop"
+  short_description: "Delete-first anti-slop scalpel for UI, charts, and prose"

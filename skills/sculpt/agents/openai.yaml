@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sculpt"
+  short_description: "Apply 7 dialectical verbs across UI and prose"
+policy:
+  allow_implicit_invocation: false

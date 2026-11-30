@@ -1,0 +1,5 @@
+interface:
+  display_name: "Checkpoint"
+  short_description: "Save/restore epistemic snapshots with Top 5 and Bottom 3"
+policy:
+  allow_implicit_invocation: false

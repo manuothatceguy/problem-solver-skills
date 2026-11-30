@@ -1,0 +1,5 @@
+interface:
+  display_name: "Craft-UI"
+  short_description: "Standalone UI design studio with intent modes and tactile craft"
+policy:
+  allow_implicit_invocation: false

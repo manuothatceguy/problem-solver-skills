@@ -1,0 +1,5 @@
+interface:
+  display_name: "Frame"
+  short_description: "Interrogate premises and output goal, impediments, and plan"
+policy:
+  allow_implicit_invocation: false

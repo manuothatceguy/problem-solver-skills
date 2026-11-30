@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diverge"
+  short_description: "Explore non-interchangeable paths and perceptual opportunity cost"
+policy:
+  allow_implicit_invocation: false

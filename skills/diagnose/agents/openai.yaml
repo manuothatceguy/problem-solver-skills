@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagnose"
+  short_description: "6-phase causal debugging and 7-question number audit"

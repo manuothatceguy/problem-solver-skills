@@ -1,0 +1,5 @@
+interface:
+  display_name: "Double-Click"
+  short_description: "Make a question or task 100x deeper before starting"
+policy:
+  allow_implicit_invocation: false

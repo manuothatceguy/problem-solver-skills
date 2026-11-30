@@ -1,0 +1,5 @@
+interface:
+  display_name: "Execute"
+  short_description: "Track Did/Will/Can triad, verify work, and debate workflow regrets"
+policy:
+  allow_implicit_invocation: false

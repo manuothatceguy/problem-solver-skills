@@ -1,0 +1,5 @@
+interface:
+  display_name: "Human"
+  short_description: "Stop and re-explain plainly with zero jargon"
+policy:
+  allow_implicit_invocation: false

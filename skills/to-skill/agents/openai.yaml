@@ -1,0 +1,5 @@
+interface:
+  display_name: "To-Skill"
+  short_description: "Author, distill, and tighten skills to the 100x standard"
+policy:
+  allow_implicit_invocation: false

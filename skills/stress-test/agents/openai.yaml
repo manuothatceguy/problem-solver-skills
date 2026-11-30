@@ -1,0 +1,5 @@
+interface:
+  display_name: "Stress-Test"
+  short_description: "Adversarial review, failure registry, and blast radius check"
+policy:
+  allow_implicit_invocation: false

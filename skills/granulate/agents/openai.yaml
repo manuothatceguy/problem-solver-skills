@@ -1,0 +1,5 @@
+interface:
+  display_name: "Granulate"
+  short_description: "Build granular plans of attack with verifiable milestones"
+policy:
+  allow_implicit_invocation: false

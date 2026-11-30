@@ -1,0 +1,3 @@
+interface:
+  display_name: "Audit"
+  short_description: "Dual-axis isolated audit with min-axis scoring and gate checks"

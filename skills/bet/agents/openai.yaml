@@ -1,0 +1,5 @@
+interface:
+  display_name: "Bet"
+  short_description: "Preregister decisions-before-spend, kill criteria, and prototypes"
+policy:
+  allow_implicit_invocation: false
