@@ -1,0 +1,5 @@
+interface:
+  display_name: "Guide"
+  short_description: "Ask which skill, flow, or phase boundary move fits your situation"
+policy:
+  allow_implicit_invocation: false

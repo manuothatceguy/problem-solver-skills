@@ -1,6 +1,6 @@
 # Problem-Solver Skills
 
-A 25-skill, 13-principle **cognitive exoskeleton engineered for human-LLM symbiosis**, never an LLM takeover.
+A 26-skill, 13-principle **cognitive exoskeleton engineered for human-LLM symbiosis**, never an LLM takeover.
 
 Most AI skill suites either turn agents into compliant bots that agree with weak premises, or try to replace the human thinker with autonomous coding loops. `problem-solver-skills` is built for the opposite goal: amplifying human thinking 100x across startups, philosophical arguments, high-stakes family decisions, technical systems, and UI craft. You keep the steering wheel, judgment, and final calls; the LLM shoulders primary-source research, adversarial stress-testing, opportunity-cost mapping, universe-law checks, and zero-slop materialization.
 
@@ -14,7 +14,7 @@ Each skill directory under `skills/` is **100% self-contained** for [`skills.sh`
 
 ### Recommended: `skills.sh` CLI (`npx skills`)
 
-Install all 25 skills into Claude Code, Cursor, Codex, Antigravity, or any supported agent harness in one command:
+Install all 26 skills into Claude Code, Cursor, Codex, Antigravity, or any supported agent harness in one command:
 
 ```bash
 npx skills add manuothatceguy/problem-solver-skills
@@ -96,12 +96,13 @@ Fluent AI outputs invite passive rubber-stamping, summary-of-summaries decay, an
 
 ## Catalog by Need
 
-Skills split strictly on invocation ([ARCHITECTURE.md](ARCHITECTURE.md)): **17 User-invoked** orchestrators cost zero idle context until you type them (`disable-model-invocation: true`), while **8 Model-invoked** primitives can be pulled automatically whenever any workflow needs them.
+Skills split strictly on invocation ([ARCHITECTURE.md](ARCHITECTURE.md)): **18 User-invoked** orchestrators cost zero idle context until you type them (`disable-model-invocation: true`), while **8 Model-invoked** primitives can be pulled automatically whenever any workflow needs them.
 
 ### Layer 0: Orientation, Calibration & Depth
 | Skill | Invoke | When to Use |
 |---|---|---|
-| [`compass`](skills/compass/SKILL.md) | User | Locate yourself via the W's (`What/Who/Whose/Where/When/Why/Which`) and pick a route |
+| [`compass`](skills/compass/SKILL.md) | User | Always the first step on a cold start: locate yourself via the W's (`What/Who/Whose/Where/When/Why/Which`) and pick a route |
+| [`guide`](skills/guide/SKILL.md) | User | Mid-journey suite map (`ask-matt` style): once already underway, ask which skill, flow, or phase-boundary move (`Continue / Clear / /checkpoint / Subagent / Compact`) fits next |
 | [`calibrate`](skills/calibrate/SKILL.md) | User | Define the operating rules of your mind (`TASTE.md`), toggle principles, or run post-cycle re-calibration (`/retro`) |
 | [`double-click`](skills/double-click/SKILL.md) | User | Zoom 100x deeper into a prompt or sub-problem before committing effort |
 

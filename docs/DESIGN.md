@@ -30,7 +30,7 @@
   - *Single vermilion accent on stark white* — **Gain:** commands and active states pop without color noise. **Cost:** requires strict restraint so vermilion never becomes decorative wallpaper.
 
 ## 5-State Interaction Coverage
-- **Default / Loaded:** Full 25-skill dataset rendered immediately (no skeleton flash).
+- **Default / Loaded:** Full 26-skill dataset rendered immediately (no skeleton flash).
 - **Empty:** Search filter with zero matches renders a clear message and one-click `Reset filters` button.
 - **Success:** Copy prompt / command / install snippet triggers contextual icon cross-fade (`scale 0.25 -> 1`, `opacity 0 -> 1`, `blur 4px -> 0`) and `Copied` confirmation.
 - **Error / Fallback:** Clipboard API fallback using `execCommand('copy')` if clipboard permission is blocked in non-HTTPS contexts.

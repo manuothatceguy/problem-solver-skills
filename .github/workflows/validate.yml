@@ -24,4 +24,4 @@ jobs:
       - name: Verify skills.sh CLI discovery
         run: |
           out="$(NO_COLOR=1 npx --yes skills add . --list)"
-          printf '%s\n' "$out" | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' | grep -q "Found 25 skills"
+          printf '%s\n' "$out" | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' | grep -q "Found 26 skills"

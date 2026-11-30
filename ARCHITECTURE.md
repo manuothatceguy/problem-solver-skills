@@ -4,11 +4,11 @@
 
 ## 1. Two-Load Context Economy
 
-Every word loaded into an AI agent competes for finite reasoning attention (**Context Load**), and every redundant question drains human momentum (**Cognitive Load**). Following Matt Pocock and `pstack` discipline, the 25 skills split strictly into two invocation tiers:
+Every word loaded into an AI agent competes for finite reasoning attention (**Context Load**), and every redundant question drains human momentum (**Cognitive Load**). Following Matt Pocock and `pstack` discipline, the 26 skills split strictly into two invocation tiers:
 
 | Tier | Count | Frontmatter (`SKILL.md`) | `agents/openai.yaml` | Idle Cost | Role |
 |---|---|---|---|---|---|
-| **User-invoked orchestrators** | `17` | `disable-model-invocation: true` | `policy.allow_implicit_invocation: false` | `0` tokens idle | Explicit workflows launched by the human (`/frame`, `/diverge`, `/execute`, etc.) |
+| **User-invoked orchestrators** | `18` | `disable-model-invocation: true` | `policy.allow_implicit_invocation: false` | `0` tokens idle | Explicit workflows launched by the human (`/compass`, `/guide`, `/frame`, `/diverge`, `/execute`, etc.) |
 | **Model-invoked primitives** | `8` | Omitted (implicit allowed) | No `policy` override | Minimal trigger `description` only | Shared atomic tools (`lexicon`, `investigate`, `ask-others`, `debate-me`, `diagnose`, `guard`, `unslop`, `audit`) |
 
 The parity check in [`scripts/validate_repo.py`](scripts/validate_repo.py) guarantees `SKILL.md` and `agents/openai.yaml` never drift apart.
