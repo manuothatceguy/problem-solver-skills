@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Problem-Solver Skills — A4 Field Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E4E4E7;
+      color: #09090B;
+      font-family: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #FFFFFF;
+      margin: 10mm auto;
+      padding: 16mm 16mm 14mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      html, body { background: #FFFFFF; }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    .running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 3.5mm;
+      border-bottom: 0.4mm solid #09090B;
+      font-size: 7.5pt;
+      color: #52525B;
+    }
+
+    .running-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 3mm;
+      border-top: 0.25mm solid #D4D4D8;
+      font-size: 7.5pt;
+      color: #52525B;
+    }
+
+    .page-body {
+      flex: 1;
+      padding-top: 6mm;
+      padding-bottom: 4mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16pt;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 9pt;
+      font-weight: 600;
+    }
+
+    p { margin: 0; }
+
+    .cover-main { margin-top: 18mm; }
+    .cover-title { font-size: 40pt; line-height: 0.98; letter-spacing: -0.045em; }
+    .cover-thesis { margin-top: 8mm; font-size: 11.2pt; line-height: 1.5; color: #3F3F46; max-width: 136mm; }
+    .cover-rule { margin-top: 12mm; height: 0.7mm; background: #DC2626; width: 28mm; }
+
+    .cover-metrics {
+      margin-top: 14mm;
+      padding-top: 6mm;
+      border-top: 0.4mm solid #09090B;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6mm;
+    }
+
+    .metric-val { font-size: 24pt; font-weight: 600; line-height: 1; }
+    .metric-val.signal { color: #DC2626; }
+    .metric-lbl { margin-top: 2mm; font-size: 8pt; color: #52525B; }
+
+    .cover-toc { margin-top: auto; padding-top: 6mm; border-top: 0.3mm solid #E4E4E7; }
+    .toc-row { display: flex; justify-content: space-between; padding: 2.2mm 0; border-bottom: 0.2mm solid #E4E4E7; font-size: 8.5pt; }
+    .toc-row:last-child { border-bottom: none; }
+
+    .triage-block { padding: 2mm 0; border-bottom: 0.25mm solid #E4E4E7; }
+    .triage-block:last-child { border-bottom: none; }
+    .triage-q { font-size: 9pt; font-weight: 600; color: #09090B; margin-bottom: 1mm; }
+
+    .triage-cmd-row {
+      display: grid;
+      grid-template-columns: 27mm 13mm 1fr;
+      gap: 3mm;
+      padding: 0.85mm 0;
+      font-size: 7.2pt;
+      line-height: 1.3;
+      align-items: baseline;
+    }
+
+    .cmd-signal { color: #DC2626; font-weight: 600; }
+    .muted { color: #52525B; }
+
+    .case-block { margin-top: 4mm; padding-top: 3mm; border-top: 0.4mm solid #09090B; }
+    .case-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.8mm; }
+
+    .case-step-row {
+      display: grid;
+      grid-template-columns: 34mm 46mm 24mm 1fr;
+      gap: 3mm;
+      padding: 1.3mm 0;
+      border-top: 0.2mm solid #E4E4E7;
+      font-size: 7.3pt;
+      line-height: 1.33;
+      align-items: baseline;
+    }
+
+    .layer-section { margin-top: 3.8mm; }
+    .layer-section:first-child { margin-top: 0; }
+    .layer-head { font-size: 8.4pt; font-weight: 600; padding: 1.6mm 0; border-bottom: 0.4mm solid #09090B; color: #09090B; }
+
+    .cat-row {
+      display: grid;
+      grid-template-columns: 27mm 13mm 1fr 48mm;
+      gap: 3mm;
+      padding: 1.9mm 0;
+      border-bottom: 0.2mm solid #E4E4E7;
+      font-size: 7.5pt;
+      line-height: 1.36;
+      align-items: baseline;
+    }
+
+    .princ-grid { margin-top: 4mm; border-top: 0.4mm solid #09090B; }
+    .princ-row {
+      display: grid;
+      grid-template-columns: 52mm 1fr;
+      gap: 4mm;
+      padding: 1.9mm 0;
+      border-bottom: 0.2mm solid #E4E4E7;
+      font-size: 7.7pt;
+      line-height: 1.34;
+      align-items: baseline;
+    }
+
+    .install-box {
+      margin-top: 4.5mm;
+      padding: 4mm;
+      background: #F4F4F5;
+      border: 0.3mm solid #09090B;
+      font-size: 7.8pt;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div id="print-root"></div>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') === 'es' ? 'es' : 'en';
+      document.documentElement.lang = lang;
+
+      const D = window.PSS_I18N[lang];
+      const u = D.ui;
+      const p = u.print;
+
+      function renderLayers(layerIds) {
+        return layerIds.map(id => {
+          const layer = D.layers.find(l => l.id === id);
+          const items = D.skills.filter(s => s.layer === id);
+          return `
+            <div class="layer-section">
+              <div class="layer-head">${layer.name}</div>
+              ${items.map(s => `
+                <div class="cat-row">
+                  <span class="mono cmd-signal">${s.cmd}</span>
+                  <span class="mono muted">${s.invoke}</span>
+                  <span>${s.job}</span>
+                  <span class="muted">${s.out}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('print-root').innerHTML = `
+        <!-- PAGE 1: COVER -->
+        <section class="page">
+          <header class="running-head mono tabular">
+            <span>PROBLEM-SOLVER SKILLS</span>
+            <span>${p.coverEdition}</span>
+          </header>
+          <div class="page-body">
+            <div class="cover-main">
+              <h1 class="cover-title">Problem-Solver<br />Skills</h1>
+              <div class="cover-rule"></div>
+              <p class="cover-thesis">${p.coverThesis}</p>
+              <div class="cover-metrics mono tabular">
+                <div><div class="metric-val">25</div><div class="metric-lbl">${u.facts[0]}</div></div>
+                <div><div class="metric-val signal">17</div><div class="metric-lbl">${u.facts[1]}</div></div>
+                <div><div class="metric-val">08</div><div class="metric-lbl">${u.facts[2]}</div></div>
+                <div><div class="metric-val">13</div><div class="metric-lbl">${u.facts[3]}</div></div>
+              </div>
+            </div>
+            <div class="cover-toc">
+              <div class="toc-row mono" style="font-weight: 600; border-bottom: 0.4mm solid #09090B;">
+                <span>${p.contents}</span>
+                <span>${p.pageCol}</span>
+              </div>
+              ${p.toc.map(([label, pg]) => `
+                <div class="toc-row"><span>${label}</span><span class="mono tabular">${pg}</span></div>
+              `).join('')}
+            </div>
+          </div>
+          <footer class="running-foot mono tabular">
+            <span>github.com/manuothatceguy/problem-solver-skills</span>
+            <span>${p.pageWord} 01</span>
+          </footer>
+        </section>
+
+        <!-- PAGE 2: DIAGNOSTIC TRIAGE -->
+        <section class="page">
+          <header class="running-head mono tabular">
+            <span>${p.p2HeadL}</span>
+            <span>${p.p2HeadR}</span>
+          </header>
+          <div class="page-body">
+            <h2>${u.heroTitle}</h2>
+            <p class="muted" style="font-size: 8.2pt; margin-top: 1.5mm; margin-bottom: 3mm;">${p.p2Sub}</p>
+            <div>
+              ${D.triage.map(t => `
+                <div class="triage-block">
+                  <div class="triage-q">${t.label}</div>
+                  ${t.picks.map(item => `
+                    <div class="triage-cmd-row">
+                      <span class="mono cmd-signal">${item.cmd}</span>
+                      <span class="mono muted">${item.invoke}</span>
+                      <span><strong>${p.p2When}</strong> ${item.when} <span class="muted">${p.p2Out} ${item.output}</span></span>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <footer class="running-foot mono tabular">
+            <span>${p.footBrand}</span>
+            <span>${p.pageWord} 02</span>
+          </footer>
+        </section>
+
+        <!-- PAGE 3: CONCRETE CASES -->
+        <section class="page">
+          <header class="running-head mono tabular">
+            <span>${p.p3HeadL}</span>
+            <span>${p.p3HeadR}</span>
+          </header>
+          <div class="page-body">
+            <h2>${u.casesTitle}</h2>
+            ${D.cases.map(c => `
+              <div class="case-block">
+                <div class="case-title-row"><h3>${c.name}: ${c.title}</h3></div>
+                ${c.steps.slice(0, 3).map(st => `
+                  <div class="case-step-row">
+                    <span style="font-weight: 500;">${st.moment}</span>
+                    <span class="muted">${st.without}</span>
+                    <span class="mono cmd-signal">${st.cmd}</span>
+                    <span>${st.after}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+          <footer class="running-foot mono tabular">
+            <span>${p.footBrand}</span>
+            <span>${p.pageWord} 03</span>
+          </footer>
+        </section>
+
+        <!-- PAGE 4: CATALOG LAYERS 0-2 -->
+        <section class="page">
+          <header class="running-head mono tabular">
+            <span>${p.p4HeadL}</span>
+            <span>${p.p4HeadR}</span>
+          </header>
+          <div class="page-body">
+            <h2>${p.p4Title}</h2>
+            <div style="margin-top: 3.5mm;">${renderLayers([0, 1, 2])}</div>
+          </div>
+          <footer class="running-foot mono tabular">
+            <span>${p.footBrand}</span>
+            <span>${p.pageWord} 04</span>
+          </footer>
+        </section>
+
+        <!-- PAGE 5: CATALOG LAYERS 3-5 -->
+        <section class="page">
+          <header class="running-head mono tabular">
+            <span>${p.p5HeadL}</span>
+            <span>${p.p5HeadR}</span>
+          </header>
+          <div class="page-body">
+            <h2>${p.p5Title}</h2>
+            <div style="margin-top: 3.5mm;">${renderLayers([3, 4, 5])}</div>
+          </div>
+          <footer class="running-foot mono tabular">
+            <span>${p.footBrand}</span>
+            <span>${p.pageWord} 05</span>
+          </footer>
+        </section>
+
+        <!-- PAGE 6: 13 PRINCIPLES & SETUP -->
+        <section class="page">
+          <header class="running-head mono tabular">
+            <span>${p.p6HeadL}</span>
+            <span>${p.p6HeadR}</span>
+          </header>
+          <div class="page-body">
+            <h2>${u.principlesTitle}</h2>
+            <p class="muted" style="font-size: 8pt; margin-top: 1.5mm;">${u.principlesLead}</p>
+            <div class="princ-grid">
+              ${D.principles.map(pr => `
+                <div class="princ-row">
+                  <span class="mono" style="font-weight: 600;">${pr.id}</span>
+                  <span class="muted">${pr.fires}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <h2 style="margin-top: 6mm;">${p.p6Install}</h2>
+            <div class="install-box mono">
+              <div>git clone https://github.com/manuothatceguy/problem-solver-skills.git</div>
+              <div>cd problem-solver-skills</div>
+              <div style="margin-top: 2mm; color: #DC2626;">./scripts/install.sh --target antigravity  # claude | codex | cursor</div>
+            </div>
+
+            <div style="margin-top: 4.5mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 7.6pt; line-height: 1.38;">
+              ${u.quickstart.map((q, i) => `
+                <div>
+                  <div class="mono cmd-signal">${i + 1}. ${q.cmd}</div>
+                  <div class="muted" style="margin-top: 1mm;">${q.desc}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <footer class="running-foot mono tabular">
+            <span>MIT LICENSE / KERNEL <= 2,800 BYTES</span>
+            <span>${p.pageWord} 06</span>
+          </footer>
+        </section>
+      `;
+    })();
+  </script>
+</body>
+</html>

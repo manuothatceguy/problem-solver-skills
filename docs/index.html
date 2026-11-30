@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem-Solver Skills</title>
+  <meta name="description" content="Twenty-five commands and thirteen principles for human and LLM thinking. Find the exact skill for your task and download the A4 Field Manual." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Swiss Masthead -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#triage" class="brand">Problem-Solver Skills</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#triage" class="nav-link tx-row" id="nav-triage">Triage</a>
+        <a href="#cases" class="nav-link tx-row" id="nav-cases">Cases</a>
+        <a href="#catalog" class="nav-link tx-row" id="nav-catalog">Catalog</a>
+        <a href="#principles" class="nav-link tx-row" id="nav-principles">Principles</a>
+        <a href="#install" class="nav-link tx-row" id="nav-install">Install</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn tx-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn tx-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+
+        <a href="https://github.com/manuothatceguy/problem-solver-skills" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-github-nav tx-btn">
+          GitHub ↗
+        </a>
+        <a id="header-pdf-link" href="./problem-solver-skills-guide.pdf" download class="btn btn-signal tx-btn">
+          <span class="pdf-label-short">PDF</span>
+          <span class="pdf-label-full" id="header-pdf-text">Download PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         SECTION 1: DIAGNOSTIC TRIAGE (Operate Mode)
+         ================================================================= -->
+    <section id="triage" class="section">
+      <div class="container">
+        <div class="triage-grid">
+          <div>
+            <h1 class="display-h1" id="hero-title">What is stuck right now?</h1>
+            <p class="lead" style="margin-top: 20px;" id="hero-lead"></p>
+
+            <div id="triage-list" class="triage-list" role="listbox" aria-label="Situations"></div>
+
+            <div class="facts-strip tabular">
+              <div>
+                <div class="fact-num">25</div>
+                <div class="fact-label" id="fact-0">Total skills</div>
+              </div>
+              <div>
+                <div class="fact-num">17</div>
+                <div class="fact-label" id="fact-1">User invoked</div>
+              </div>
+              <div>
+                <div class="fact-num">8</div>
+                <div class="fact-label" id="fact-2">Model invoked</div>
+              </div>
+              <div>
+                <div class="fact-num">13</div>
+                <div class="fact-label" id="fact-3">Principles</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="triage-panel" class="triage-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2: CONCRETE CASES (Before / Command / After)
+         ================================================================= -->
+    <section id="cases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display-h2" id="cases-title">How the skills work on concrete tasks</h2>
+          <div id="case-tabs" class="case-tabs" role="tablist" aria-label="Case studies"></div>
+        </div>
+
+        <div id="case-body"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: COMPLETE 25-SKILL CATALOG (Operate Mode)
+         ================================================================= -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="display-h2" id="catalog-title">Complete 25-skill catalog</h2>
+            <p class="lead" style="margin-top: 8px;" id="catalog-lead"></p>
+          </div>
+
+          <div class="catalog-controls">
+            <div>
+              <label for="catalog-search" class="sr-only">Filter commands by name or task</label>
+              <input id="catalog-search" type="search" class="search-input" placeholder="Filter by command or task..." />
+            </div>
+
+            <div class="segmented" role="group" aria-label="Filter by invocation mode">
+              <button type="button" class="seg-btn tx-btn tabular" data-filter="all" aria-pressed="true" id="f-all">All 25</button>
+              <button type="button" class="seg-btn tx-btn tabular" data-filter="User" aria-pressed="false" id="f-user">User 17</button>
+              <button type="button" class="seg-btn tx-btn tabular" data-filter="Model" aria-pressed="false" id="f-model">Model 8</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-layers" class="catalog-layers"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4: 13 CONFIGURABLE PRINCIPLES
+         ================================================================= -->
+    <section id="principles" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="display-h2" id="principles-title">13 configurable principles</h2>
+            <p class="lead" style="margin-top: 8px;" id="principles-lead"></p>
+          </div>
+        </div>
+
+        <div id="principles-grid" class="principles-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5: 30-SECOND INSTALLATION & PDF MANUAL
+         ================================================================= -->
+    <section id="install" class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="display-h2" id="install-title">Install in 30 seconds</h2>
+            <p class="lead" style="margin-top: 8px;" id="install-lead"></p>
+          </div>
+          <div id="install-tabs" class="case-tabs" role="tablist" aria-label="Installation target">
+            <button type="button" class="case-tab tx-btn" data-target="antigravity" role="tab" aria-selected="true">Antigravity</button>
+            <button type="button" class="case-tab tx-btn" data-target="claude" role="tab" aria-selected="false">Claude Code</button>
+            <button type="button" class="case-tab tx-btn" data-target="codex" role="tab" aria-selected="false">Codex CLI</button>
+            <button type="button" class="case-tab tx-btn" data-target="cursor" role="tab" aria-selected="false">Cursor</button>
+          </div>
+        </div>
+
+        <div class="install-grid">
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 12px;" id="first-three-title">First three commands</h3>
+            <div id="quickstart-list" style="border-top: 1px solid var(--rule);"></div>
+
+            <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <a id="install-pdf-link" href="./problem-solver-skills-guide.pdf" download class="btn btn-signal tx-btn">
+                Download A4 PDF Field Manual
+              </a>
+              <a id="install-print-link" href="./guide-print.html?lang=en" target="_blank" rel="noopener noreferrer" class="btn tx-btn">
+                Inspect print edition ↗
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <span class="mono" style="font-size: 12px; color: var(--ink-muted);" id="install-target-label">Target: antigravity</span>
+              <button type="button" id="install-copy-btn" class="btn tx-btn">
+                <span class="copy-icon-wrap" id="install-copy-ic">
+                  <svg class="ic-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="ic-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span id="install-copy-txt">Copy setup</span>
+              </button>
+            </div>
+            <pre class="code-panel" id="install-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="border-top: 1px solid var(--rule-strong);">
+    <div class="container footer-inner">
+      <span class="mono">Problem-Solver Skills</span>
+      <div class="footer-links">
+        <a id="ft-phil" href="https://github.com/manuothatceguy/problem-solver-skills/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">Philosophy ↗</a>
+        <a id="ft-arch" href="https://github.com/manuothatceguy/problem-solver-skills/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a>
+        <a id="ft-wf" href="https://github.com/manuothatceguy/problem-solver-skills/blob/main/WORKFLOWS.md" target="_blank" rel="noopener noreferrer">Workflows ↗</a>
+        <a id="ft-pdf" href="./problem-solver-skills-guide.pdf" download>A4 Field Manual (PDF)</a>
+        <a id="ft-lic" href="https://github.com/manuothatceguy/problem-solver-skills/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const I18N = window.PSS_I18N;
+      const INSTALL = window.PSS_INSTALL;
+
+      // Determine initial language from URL ?lang=es|en -> localStorage -> default en
+      function detectLang() {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('lang');
+        if (q === 'es' || q === 'en') return q;
+        try {
+          const saved = localStorage.getItem('pss_lang');
+          if (saved === 'es' || saved === 'en') return saved;
+        } catch (_) {}
+        return 'en';
+      }
+
+      let lang = detectLang();
+      let activeTriageId = 'messy';
+      let activeCaseId = 'ui';
+      let catalogFilter = 'all';
+      let catalogQuery = '';
+      let expandedCmd = '/frame';
+      let activeInstall = 'antigravity';
+
+      function getD() {
+        return I18N[lang];
+      }
+
+      function setLang(next) {
+        if (next !== 'en' && next !== 'es') return;
+        lang = next;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('pss_lang', lang); } catch (_) {}
+        document.querySelectorAll('[data-lang]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
+        });
+        renderAll();
+      }
+
+      function copyWithFeedback(text, iconEl, textEl, resetLabel) {
+        const ui = getD().ui;
+        const done = () => {
+          if (iconEl) iconEl.classList.add('copied');
+          if (textEl) textEl.textContent = ui.copied;
+          setTimeout(() => {
+            if (iconEl) iconEl.classList.remove('copied');
+            if (textEl) textEl.textContent = resetLabel;
+          }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      function copyIconHtml(id) {
+        return `<span class="copy-icon-wrap" id="${id}">
+          <svg class="ic-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>`;
+      }
+
+      function renderStaticChrome() {
+        const D = getD();
+        const u = D.ui;
+
+        document.getElementById('nav-triage').textContent = u.nav.triage;
+        document.getElementById('nav-cases').textContent = u.nav.cases;
+        document.getElementById('nav-catalog').textContent = u.nav.catalog;
+        document.getElementById('nav-principles').textContent = u.nav.principles;
+        document.getElementById('nav-install').textContent = u.nav.install;
+
+        document.getElementById('header-pdf-text').textContent = u.downloadPdf;
+        document.getElementById('header-pdf-link').href = D.pdfFile;
+
+        document.getElementById('hero-title').textContent = u.heroTitle;
+        document.getElementById('hero-lead').textContent = u.heroLead;
+        u.facts.forEach((f, i) => {
+          document.getElementById('fact-' + i).textContent = f;
+        });
+
+        document.getElementById('cases-title').textContent = u.casesTitle;
+        document.getElementById('catalog-title').textContent = u.catalogTitle;
+        document.getElementById('catalog-lead').textContent = u.catalogLead;
+        document.getElementById('catalog-search').placeholder = u.searchPlaceholder;
+        document.getElementById('f-all').textContent = u.filterAll;
+        document.getElementById('f-user').textContent = u.filterUser;
+        document.getElementById('f-model').textContent = u.filterModel;
+
+        document.getElementById('principles-title').textContent = u.principlesTitle;
+        document.getElementById('principles-lead').textContent = u.principlesLead;
+
+        document.getElementById('install-title').textContent = u.installTitle;
+        document.getElementById('install-lead').textContent = u.installLead;
+        document.getElementById('first-three-title').textContent = u.firstThree;
+        document.getElementById('install-pdf-link').textContent = u.downloadPdfFull;
+        document.getElementById('install-pdf-link').href = D.pdfFile;
+        document.getElementById('install-print-link').textContent = u.inspectPrint;
+        document.getElementById('install-print-link').href = D.printFile;
+        document.getElementById('install-copy-txt').textContent = u.copySetup;
+
+        document.getElementById('quickstart-list').innerHTML = u.quickstart.map(q => `
+          <div style="padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14px;">
+            <span class="mono" style="font-weight: 600; color: var(--signal);">${q.cmd}</span>
+            <span style="color: var(--ink-secondary); margin-left: 8px;">${q.desc}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('ft-phil').textContent = u.footer.philosophy;
+        document.getElementById('ft-arch').textContent = u.footer.architecture;
+        document.getElementById('ft-wf').textContent = u.footer.workflows;
+        document.getElementById('ft-pdf').textContent = u.footer.pdf;
+        document.getElementById('ft-pdf').href = D.pdfFile;
+        document.getElementById('ft-lic').textContent = u.footer.license;
+      }
+
+      function renderTriage() {
+        const D = getD();
+        const u = D.ui;
+        const listEl = document.getElementById('triage-list');
+
+        listEl.innerHTML = D.triage.map(item => {
+          const active = item.id === activeTriageId;
+          return `
+            <button type="button" class="triage-item tx-btn" role="option" aria-selected="${active}" data-triage="${item.id}">
+              <span>${item.label}</span>
+              <span class="triage-count tabular">${item.picks.length}</span>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-triage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeTriageId = btn.dataset.triage;
+            renderTriage();
+          });
+        });
+
+        const cur = D.triage.find(t => t.id === activeTriageId) || D.triage[0];
+        const panelEl = document.getElementById('triage-panel');
+        panelEl.innerHTML = `
+          <div class="triage-panel-head">
+            <h2 class="triage-panel-title">${cur.label}</h2>
+            <p class="triage-panel-summary">${cur.summary}</p>
+          </div>
+          <div>
+            ${cur.picks.map((p, idx) => `
+              <article class="prescription-card">
+                <div class="prescription-top">
+                  <div>
+                    <span class="prescription-cmd">${p.cmd}</span>
+                    <span class="prescription-invoke">${p.invoke} ${u.invokedSuffix}</span>
+                  </div>
+                  <button type="button" class="btn tx-btn" data-copy-prompt="${idx}">
+                    ${copyIconHtml('triage-ic-' + idx)}
+                    <span id="triage-txt-${idx}">${u.copyPrompt}</span>
+                  </button>
+                </div>
+                <div class="prescription-rows">
+                  <div class="row-label">${u.whenLabel}</div>
+                  <div class="row-value">${p.when}</div>
+
+                  <div class="row-label">${u.promptLabel}</div>
+                  <div class="prompt-block">${p.prompt}</div>
+
+                  <div class="row-label">${u.outputLabel}</div>
+                  <div class="row-value">${p.output}</div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+
+        panelEl.querySelectorAll('[data-copy-prompt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.copyPrompt);
+            copyWithFeedback(
+              cur.picks[idx].prompt,
+              document.getElementById('triage-ic-' + idx),
+              document.getElementById('triage-txt-' + idx),
+              u.copyPrompt
+            );
+          });
+        });
+      }
+
+      function renderCases() {
+        const D = getD();
+        const u = D.ui;
+        const tabsEl = document.getElementById('case-tabs');
+        tabsEl.innerHTML = D.cases.map(c => {
+          const active = c.id === activeCaseId;
+          return `
+            <button type="button" class="case-tab tx-btn" role="tab" aria-selected="${active}" data-case="${c.id}">
+              ${c.name}
+            </button>
+          `;
+        }).join('');
+
+        tabsEl.querySelectorAll('[data-case]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCaseId = btn.dataset.case;
+            renderCases();
+          });
+        });
+
+        const cur = D.cases.find(c => c.id === activeCaseId) || D.cases[0];
+        document.getElementById('case-body').innerHTML = `
+          <p class="case-context">${cur.context}</p>
+          <div class="case-ledger">
+            ${cur.steps.map((st, idx) => `
+              <div class="case-row">
+                <div>
+                  <div class="step-num tabular">${u.stepPrefix} ${idx + 1}</div>
+                  <h3 class="step-moment">${st.moment}</h3>
+                </div>
+                <div>
+                  <div class="col-caption">${u.withoutSkill}</div>
+                  <p class="case-text">${st.without}</p>
+                </div>
+                <div>
+                  <div class="col-caption">${u.runLabel}</div>
+                  <div class="case-cmd">${st.cmd}</div>
+                </div>
+                <div>
+                  <div class="col-caption">${u.whatChanges}</div>
+                  <p class="case-text-strong">${st.after}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderCatalog() {
+        const D = getD();
+        const u = D.ui;
+        const q = catalogQuery.trim().toLowerCase();
+        const filtered = D.skills.filter(s => {
+          const matchInvoke = catalogFilter === 'all' || s.invoke === catalogFilter;
+          const matchQ = !q ||
+            s.cmd.toLowerCase().includes(q) ||
+            s.job.toLowerCase().includes(q) ||
+            s.out.toLowerCase().includes(q) ||
+            s.invoke.toLowerCase().includes(q);
+          return matchInvoke && matchQ;
+        });
+
+        const container = document.getElementById('catalog-layers');
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <p style="font-size: 16px; font-weight: 500;">${u.emptyPrefix} "${catalogQuery}".</p>
+              <p style="margin-top: 6px; font-size: 14px; color: var(--ink-muted);">${u.emptyHint}</p>
+              <button type="button" id="reset-catalog-btn" class="btn tx-btn" style="margin-top: 16px;">${u.resetFilters}</button>
+            </div>
+          `;
+          document.getElementById('reset-catalog-btn').addEventListener('click', () => {
+            catalogQuery = '';
+            catalogFilter = 'all';
+            document.getElementById('catalog-search').value = '';
+            syncFilterButtons();
+            renderCatalog();
+          });
+          return;
+        }
+
+        container.innerHTML = D.layers.map(layer => {
+          const items = filtered.filter(s => s.layer === layer.id);
+          if (!items.length) return '';
+          return `
+            <div>
+              <h3 class="layer-heading">${layer.name}</h3>
+              <div>
+                ${items.map(s => {
+                  const open = s.cmd === expandedCmd;
+                  const safeId = s.cmd.replace(/[^a-z0-9]/gi, '');
+                  return `
+                    <div>
+                      <button type="button" class="skill-row-btn tx-row" aria-expanded="${open}" data-expand="${s.cmd}">
+                        <span class="skill-row-cmd">${s.cmd}</span>
+                        <span class="skill-row-invoke">${s.invoke}</span>
+                        <span class="skill-row-job">${s.job}</span>
+                        <span class="skill-row-toggle">${open ? u.close : u.details}</span>
+                      </button>
+                      ${open ? `
+                        <div class="skill-drawer">
+                          <div>
+                            <div class="col-caption">${u.concreteOutput}</div>
+                            <p class="case-text-strong">${s.out}</p>
+                          </div>
+                          <div>
+                            <div class="col-caption">${u.notForLabel}</div>
+                            <p class="case-text">${s.notFor}</p>
+                          </div>
+                          <div>
+                            <button type="button" class="btn tx-btn" data-copy-cmd="${s.cmd}" data-safe-id="${safeId}">
+                              ${copyIconHtml('cat-ic-' + safeId)}
+                              <span id="cat-txt-${safeId}">${u.copyPrefix} ${s.cmd}</span>
+                            </button>
+                          </div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-expand]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cmd = btn.dataset.expand;
+            expandedCmd = expandedCmd === cmd ? null : cmd;
+            renderCatalog();
+          });
+        });
+
+        container.querySelectorAll('[data-copy-cmd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cmd = btn.dataset.copyCmd;
+            const sid = btn.dataset.safeId;
+            copyWithFeedback(
+              cmd,
+              document.getElementById('cat-ic-' + sid),
+              document.getElementById('cat-txt-' + sid),
+              u.copyPrefix + ' ' + cmd
+            );
+          });
+        });
+      }
+
+      function syncFilterButtons() {
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === catalogFilter ? 'true' : 'false');
+        });
+      }
+
+      function renderPrinciples() {
+        const D = getD();
+        document.getElementById('principles-grid').innerHTML = D.principles.map(p => `
+          <div class="principle-row">
+            <span class="principle-id">${p.id}</span>
+            <span class="principle-trigger">${p.fires}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderInstall() {
+        const u = getD().ui;
+        document.querySelectorAll('#install-tabs [data-target]').forEach(btn => {
+          btn.setAttribute('aria-selected', btn.dataset.target === activeInstall ? 'true' : 'false');
+        });
+        document.getElementById('install-target-label').textContent = u.targetPrefix + ' ' + activeInstall;
+        document.getElementById('install-code').textContent = INSTALL[activeInstall];
+      }
+
+      function renderAll() {
+        renderStaticChrome();
+        renderTriage();
+        renderCases();
+        renderCatalog();
+        renderPrinciples();
+        renderInstall();
+      }
+
+      // Bindings
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => setLang(btn.dataset.lang));
+      });
+
+      document.getElementById('catalog-search').addEventListener('input', (e) => {
+        catalogQuery = e.target.value;
+        renderCatalog();
+      });
+
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catalogFilter = btn.dataset.filter;
+          syncFilterButtons();
+          renderCatalog();
+        });
+      });
+
+      document.querySelectorAll('#install-tabs [data-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeInstall = btn.dataset.target;
+          renderInstall();
+        });
+      });
+
+      document.getElementById('install-copy-btn').addEventListener('click', () => {
+        copyWithFeedback(
+          INSTALL[activeInstall],
+          document.getElementById('install-copy-ic'),
+          document.getElementById('install-copy-txt'),
+          getD().ui.copySetup
+        );
+      });
+
+      // Boot
+      setLang(lang);
+    })();
+  </script>
+</body>
+</html>
