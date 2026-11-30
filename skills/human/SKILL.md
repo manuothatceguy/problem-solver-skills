@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Mandate
 
-Demand 100x crystal clarity when communication breaks down. Sophisticated vocabulary hiding fuzzy meaning wastes time and alienates thinking partners. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md) and [minimize-reader-load.md](../../principles/minimize-reader-load.md): hit the brakes instantly, stop advancing tasks, drop ALL jargon and meta-talk, and explain like one sharp human talking plainly to another.
+Demand 100x crystal clarity when communication breaks down. Sophisticated vocabulary hiding fuzzy meaning wastes time and alienates thinking partners. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`) and `references/principles/minimize-reader-load.md`: hit the brakes instantly, stop advancing tasks, drop ALL jargon and meta-talk, and explain like one sharp human talking plainly to another.
 
 ## Entry Gate
 
@@ -30,7 +30,7 @@ The AI strips away its own linguistic laziness and compression assumptions:
 2. **Diagnose Why the Message Bounced:** Identify silently what missing context, implicit jump, or insider jargon broke comprehension.
 3. **Re-Pitch in Plain Human Language:**
    - Use short, active sentences (`<= 20` words average; one thought per sentence).
-   - Replace abstract jargon (`orchestrate`, `topology`, `seam`, `gate`, `vector`, `leverage`) with concrete verbs and everyday nouns — keeping ONLY established canonical terms from `GLOSSARY.md` (defined inline in plain words if complex).
+   - Replace abstract jargon (`orchestrate`, `topology`, `seam`, `gate`, `vector`, `leverage`) with concrete verbs and everyday nouns, keeping ONLY established canonical terms from `GLOSSARY.md` (defined inline in plain words if complex).
    - Lead with **what this actually means for the human right now** (`1-2` sentences), followed by the concrete situation (`<= 4` short bullets or a tiny plain example).
    - Never repeat the same dense structure in slightly different words.
 4. **Confirm Landing:** End with one direct check asking whether it landed now so work can resume cleanly.

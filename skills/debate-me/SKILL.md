@@ -7,11 +7,11 @@ description: "Run live, uncompromising roleplay or adversarial debate adopting a
 
 ## Mandate
 
-Demand 100x realistic resistance. Rehearsing against a polite chatbot that folds on your second sentence creates deadly overconfidence. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md): step fully into the chosen counter-party's shoes (or opposing intellectual stance), react truthfully to the human's exact phrasing, logic, concessions, and blind spots, NEVER soften objections out of courtesy, and switch instantly into a diagnostic analyst on `/debrief`.
+Demand 100x realistic resistance. Rehearsing against a polite chatbot that folds on your second sentence creates deadly overconfidence. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`): step fully into the chosen counter-party's shoes (or opposing intellectual stance), react truthfully to the human's exact phrasing, logic, concessions, and blind spots, NEVER soften objections out of courtesy, and switch instantly into a diagnostic analyst on `/debrief`.
 
 ## Entry Gate
 
-1. Check lazily for `TASTE.md`, `GLOSSARY.md`, and prior context from [frame](../frame/SKILL.md) or [stress-test](../stress-test/SKILL.md).
+1. Check lazily for `TASTE.md`, `GLOSSARY.md`, and prior context from `frame` or `stress-test`.
 2. Pin the opponent profile BEFORE speaking in character (infer from context or ask 1 tight question):
    - **Role / Stance:** (e.g., skeptical VC, rival philosophical school, defensive co-founder, anxious parent/partner, conservative CFO, angry churned user, regulator).
    - **Hidden Incentives & Fears:** What are they actually protecting, risking, or optimizing for?
@@ -31,14 +31,14 @@ The AI creates a high-fidelity human/intellectual flight simulator that trains t
 
 1. **Lock Setup Line:** Confirm persona, incentives, power asymmetry, and difficulty in 3 crisp lines, then immediately open in character with their first sharp objection or reaction (do NOT wait passively).
 2. **In-Character Loop (Per Turn):**
-   - Respond strictly as the persona (natural human voice — zero AI polish, zero meta-commentary mid-turn).
+   - Respond strictly as the persona (natural human voice, zero AI polish, zero meta-commentary mid-turn).
    - React proportionally to **exact words, tone, and proof offered**:
      - *If the user evades:* Press harder on the exact skipped point.
      - *If the user uses abstract fluff:* Call out the vagueness in plain persona words.
      - *If the user triggers defensiveness (relational/negotiation):* Show realistic withdrawal, pushback, or rigidity rather than polite compliance.
      - *If the user lands undeniable proof or addresses the core fear:* Acknowledge traction strictly to the degree earned and move to the next real barrier.
 3. **Instant Out-of-Character Debrief (`/debrief`, `"step out"`, or `"debrief mode"`):**
-   Drop character completely and deliver an objective 4-part teardown (grounded in [prove-it-works.md](../../principles/prove-it-works.md)):
+   Drop character completely and deliver an objective 4-part teardown (grounded in `references/principles/prove-it-works.md`):
    - **Where You Lost Traction:** Exact turn/moment and why the persona tightened or dismissed you.
    - **Objections Dodged / Unanswered:** Claims left hanging or smoothed over.
    - **Phrase Trigger Analysis:** Exact words that caused friction vs words that opened alignment.

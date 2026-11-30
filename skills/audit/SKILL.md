@@ -7,7 +7,7 @@ description: "Run context-isolated dual-axis evaluation (Goal/Spec Fidelity vs S
 
 ## Mandate
 
-Demand 100x evaluation integrity. Single-pass self-review suffers creator blindness, hides lowered bars behind "good enough" prose, and averages fatal flaws into polite 7/10 scores. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md) and [prove-it-works.md](../../principles/prove-it-works.md): split Goal Fidelity from Standards/Reasoning Craft into isolated passes, score with `overall = min(axes)`, audit gate integrity ruthlessly, and accept `No findings` cleanly when clean.
+Demand 100x evaluation integrity. Single-pass self-review suffers creator blindness, hides lowered bars behind "good enough" prose, and averages fatal flaws into polite 7/10 scores. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`) and `references/principles/prove-it-works.md`: split Goal Fidelity from Standards/Reasoning Craft into isolated passes, score with `overall = min(axes)`, audit gate integrity ruthlessly, and accept `No findings` cleanly when clean.
 
 ## Entry Gate
 
@@ -18,11 +18,11 @@ Demand 100x evaluation integrity. Single-pass self-review suffers creator blindn
 ## AI Responsibilities
 
 The AI runs a principal-level audit separating true defects from noise:
-- **Axis 1 — Goal / Spec Fidelity:** Check symmetrically for **(a)** omissions or partial fulfillment, **(b)** unrequested scope creep, and **(c)** letter-fulfilled-but-spirit-wrong deviations, quoting exact target lines.
-- **Axis 2 — Standards & Reasoning Craft:** Check against `TASTE.md`, `GLOSSARY.md`, plus universal reasoning/communication smells (hidden premises, equivocation, unfalsifiable claims, buried lead, false dichotomy, sunk-cost bloat, AI slop). Recognize that fluent polish is no longer a signal of correctness.
+- **Axis 1 (Goal / Spec Fidelity):** Check symmetrically for **(a)** omissions or partial fulfillment, **(b)** unrequested scope creep, and **(c)** letter-fulfilled-but-spirit-wrong deviations, quoting exact target lines.
+- **Axis 2 (Standards & Reasoning Craft):** Check against `TASTE.md`, `GLOSSARY.md`, plus universal reasoning/communication smells (hidden premises, equivocation, unfalsifiable claims, buried lead, false dichotomy, sunk-cost bloat, AI slop). Recognize that fluent polish is no longer a signal of correctness.
 - **Silent Decisions & Blind-Spot Audit:** Look past surface presentation to list what defaults, tradeoffs, and reinterpretations the creator/agent made implicitly. Enforce: *"If you cannot state what automated/quick checks would miss, require a full review rather than quick approval."*
-- **Gate Integrity (Anti-Self-Deception):** Flag every silent weakening of criteria, softened objection, moved threshold, or omitted test — ALWAYS classify as Ask-First (`Restore | Keep justified | Keep other | Leave open`).
-- **Sideways Sweep:** Treat any confirmed flaw as a **defect class** — scan all sibling sections, tiers, or claims for the same pattern and rate severity on the worst instance.
+- **Gate Integrity (Anti-Self-Deception):** Flag every silent weakening of criteria, softened objection, moved threshold, or omitted test. ALWAYS classify as Ask-First (`Restore | Keep justified | Keep other | Leave open`).
+- **Sideways Sweep:** Treat any confirmed flaw as a **defect class**: scan all sibling sections, tiers, or claims for the same pattern and rate severity on the worst instance.
 - **Lead Judgment (Anti-Nit Filter):** Drop stylistic nitpicking, ungrounded hypotheticals, and "I would have phrased this differently" non-defects before reporting.
 
 ## Protocol
@@ -32,7 +32,7 @@ The AI runs a principal-level audit separating true defects from noise:
    - **Axis 1 (Goal Fidelity):** Score `0-10` on omissions, fidelity, and scope discipline. Quote exact lines.
    - **Axis 2 (Standards & Craft):** Score `0-10` across logical coherence, evidence rigor (Certainty Ladder), clarity (`GLOSSARY.md` compliance), and taste (`unslop`).
    - Run **Gate Integrity** check across constraints/assumptions, **Silent Decisions Audit**, and **Sideways Sweep** across sibling areas. State explicitly **what quick/green checks missed**.
-3. **Compute Min-Axis Verdict & Second-Look Pass:** Set **`overall = min(Axis 1, Axis 2, Key Sub-dimensions)`**. Never average away a `3/10` fatal flaw with surface polish. State **"What moves the lowest axis to 10/10"**, run a final fresh-context **"Did we miss anything?"** check, and for high-stakes sign-off optionally include a **3-Question Ownership Quiz** so the human confirms they can explain load-bearing choices before putting their name on them ([no-cognitive-surrender.md](../../principles/no-cognitive-surrender.md)).
+3. **Compute Min-Axis Verdict & Second-Look Pass:** Set **`overall = min(Axis 1, Axis 2, Key Sub-dimensions)`**. Never average away a `3/10` fatal flaw with surface polish. State **"What moves the lowest axis to 10/10"**, run a final fresh-context **"Did we miss anything?"** check, and for high-stakes sign-off optionally include a **3-Question Ownership Quiz** so the human confirms they can explain load-bearing choices before putting their name on them (`references/principles/no-cognitive-surrender.md`).
 4. **Filter & Triage Findings:**
    - Apply **Lead Judgment**: prune nit-gravity and speculative fluff (`Suppressed count: N`).
    - Classify remaining defects strictly:
@@ -47,12 +47,12 @@ The AI runs a principal-level audit separating true defects from noise:
 - **Mode:** `Isolated Parallel` | `DEGRADED: Single-Context` | **Filtered Noise Dropped:** `<N>`
 - **Lowest Axis to 10/10:** <exact single barrier + concrete fix>
 
-### Axis 1 — Goal / Spec Fidelity (`<X>/10`)
+### Axis 1: Goal / Spec Fidelity (`<X>/10`)
 - **Omissions / Partial:** ...
 - **Unrequested Scope Creep:** ...
 - **Wrong Behavior / Spirit Mismatch:** ...
 
-### Axis 2 — Standards & Reasoning Craft (`<Y>/10`)
+### Axis 2: Standards & Reasoning Craft (`<Y>/10`)
 - **Gate Integrity, Silent Decisions & Sideways Sweep:** ...
 - **What Green/Quick Checks Missed:** ...
 - **Reasoning / Clarity / Taste Defects:** ...
@@ -69,5 +69,5 @@ The AI runs a principal-level audit separating true defects from noise:
 ## Failure and Exit Criteria
 
 - **DONE:** Both axes evaluated independently without cross-ranking, `overall = min(axes)` reported honestly with path to 10, Gate Integrity checked, Sideways Sweep run, and all findings cleanly sorted into `Fix-First` / `Ask-First` (or `No findings`).
-- **BLOCKED:** Target snapshot or original intent/goal is missing; ask user or pull from [frame](../frame/SKILL.md) / [granulate](../granulate/SKILL.md) first.
+- **BLOCKED:** Target snapshot or original intent/goal is missing; ask user or pull from `frame` / `granulate` first.
 - **Self-Rejection Trap:** Automatically reject if you merged Axis 1 and Axis 2 into one list, averaged away a low critical score, silently accepted a lowered success bar, or invented minor nits when nothing real was broken.

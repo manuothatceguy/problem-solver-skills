@@ -50,14 +50,47 @@ class ValidateRepoTests(unittest.TestCase):
     def test_catches_broken_relative_link(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = copy_repo(Path(tmp))
-            skill_md = repo / "skills" / "human" / "SKILL.md"
-            skill_md.write_text(
-                skill_md.read_text(encoding="utf-8") + "\nSee [ghost](does-not-exist.md).\n",
+            readme = repo / "README.md"
+            readme.write_text(
+                readme.read_text(encoding="utf-8") + "\nSee [ghost](does-not-exist.md).\n",
                 encoding="utf-8",
             )
 
             errors = validate_repo.validate_all(repo)
             self.assertTrue(any("does-not-exist.md" in err for err in errors))
+
+    def test_catches_relative_link_and_parent_path_in_skill(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = copy_repo(Path(tmp))
+            skill_md = repo / "skills" / "human" / "SKILL.md"
+            skill_md.write_text(
+                skill_md.read_text(encoding="utf-8") + "\nSee [other](../frame/SKILL.md).\n",
+                encoding="utf-8",
+            )
+
+            errors = validate_repo.validate_all(repo)
+            self.assertTrue(any("forbidden" in err for err in errors))
+
+    def test_catches_missing_bundled_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = copy_repo(Path(tmp))
+            skill_md = repo / "skills" / "human" / "SKILL.md"
+            skill_md.write_text(
+                skill_md.read_text(encoding="utf-8") + "\nRead `references/MISSING-GUIDE.md`.\n",
+                encoding="utf-8",
+            )
+
+            errors = validate_repo.validate_all(repo)
+            self.assertTrue(any("MISSING-GUIDE.md" in err for err in errors))
+
+    def test_catches_synced_reference_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = copy_repo(Path(tmp))
+            bundled = repo / "skills" / "human" / "references" / "KERNEL.md"
+            bundled.write_text("# drifted\n", encoding="utf-8")
+
+            errors = validate_repo.validate_all(repo)
+            self.assertTrue(any("out of sync" in err and "human/references/KERNEL.md" in err for err in errors))
 
     def test_catches_missing_mandatory_h2_section(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

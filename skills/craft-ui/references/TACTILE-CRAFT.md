@@ -5,7 +5,7 @@ Apply these laws directly when building or reviewing any UI surface.
 ## Geometry, Light & Surfaces
 1. **Concentric Border Radii:** For nested containers (`gap <= 24px`), set `outer_radius = inner_radius + padding` (never identical radii creating awkward pinched corners).
 2. **Optical Alignment:** Center icons visually, not geometrically (e.g., nudge a play triangle `+2px` right; apply `icon_side_padding = text_side_padding - 2px` inside buttons).
-3. **3-Layer Shadows vs Borders:** Use multi-layered low-opacity transparent `box-shadow` (contact + diffuse + ambient) for elevation, and hairline borders (`1px` subtle opacity) for structural containment — avoid muddy grey drop shadows.
+3. **3-Layer Shadows vs Borders:** Use multi-layered low-opacity transparent `box-shadow` (contact + diffuse + ambient) for elevation, and hairline borders (`1px` subtle opacity) for structural containment. Avoid muddy grey drop shadows.
 4. **Pure Black/White Image Outlines:** Frame photos/avatars with an inset `1px` `rgba(0,0,0,0.1)` (light) or `rgba(255,255,255,0.1)` (dark) outline so bright/dark edges blend cleanly without tinted grey borders.
 5. **Edge-Line Container Alignment:** Fix mismatched element alignment at container/token level (`flex` / `grid` baseline), never with magic hacks like `ml-[3px]`.
 6. **Refuse Category Slop:** Reject nested cards inside cards, glowing gradients behind text, side-stripe boxes, gradient headline clips, emoji icons in toolbars, and unthemed browser defaults (un-styled scrollbars, selection highlights, carets).

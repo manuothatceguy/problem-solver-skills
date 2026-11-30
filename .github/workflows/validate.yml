@@ -13,9 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check bundled skill references sync
+        run: python3 scripts/sync_skills.py --check
       - name: Run repository validator
         run: python3 scripts/validate_repo.py --all
       - name: Run unit tests
         run: python3 -m unittest -v tests/test_validate_repo.py
       - name: Check installer shell syntax
         run: bash -n scripts/install.sh
+      - name: Verify skills.sh CLI discovery
+        run: npx --yes skills add . --list | grep -q "Found 25 skills"

@@ -15,12 +15,12 @@ Proposed starting defaults customizable via explicit `Bans` / `Off` / `Keep` ent
 9. **Numbered sections** (`01 / 02 / 03` decorative section numbering slapped onto ordinary marketing/page sections).
 10. **Pulsing green dots** (fake animated status pings next to `Live` / `Operational` / `Active` when not bound to genuine live telemetry).
 11. **Blurry glows behind the hero** (ambient radial purple/blue/amber CSS blur blobs pretending to create depth).
-12. **Instrument Serif** (overused AI display font crutch — pair genuine typographic character instead).
+12. **Instrument Serif** (overused AI display font crutch; pair genuine typographic character instead).
 13. **Colored left borders** (3px/4px colored vertical callout bars on every quote, card, or note block).
 14. **Three icon cards in a row** (the exact 3-column icon + bold heading + 2-line blurb SaaS landing grid).
 15. **Pills above the headline** (rounded pill badge floating above the hero H1 announcing a buzzword).
 16. **The word "real"** (hollow intensifier filler like "real intelligence", "real impact", "for real teams").
-17. **Made-up stats** (fabricated round numbers, synthetic `99.9%` / `10x` / `$4.2M saved`, fake social proof — **NEVER waivable**; emit `[Needs proof: <claim>]`).
+17. **Made-up stats** (fabricated round numbers, synthetic `99.9%` / `10x` / `$4.2M saved`, fake social proof; **NEVER waivable**; emit `[Needs proof: <claim>]`).
 18. **Two-word sentences** (choppy LinkedIn staccato bursts like `"Ship fast. Think less."` used for fake gravitas).
 19. **Sections fading on scroll** (gratuitous scroll-reveal fade animations hiding page content behind scroll triggers).
 20. **Dithering** (gratuitous stipple/dither noise textures pasted as lazy visual personality).

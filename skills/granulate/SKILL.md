@@ -8,12 +8,12 @@ disable-model-invocation: true
 
 ## Mandate
 
-Demand 100x executable granularity. Vague to-do lists hide dependencies, invite scope bleed, and leave nobody able to verify whether progress actually happened. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md): never re-interview settled premises; carve work into vertical, end-to-end attack units where every milestone delivers observable reality-checked proof.
+Demand 100x executable granularity. Vague to-do lists hide dependencies, invite scope bleed, and leave nobody able to verify whether progress actually happened. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`): never re-interview settled premises; carve work into vertical, end-to-end attack units where every milestone delivers observable reality-checked proof.
 
 ## Entry Gate
 
-1. Check lazily for `GLOSSARY.md`, `DECISIONS.md`, and `STATE.md` per [MEMORY-SCHEMAS.md](../../core/MEMORY-SCHEMAS.md).
-2. Read the current settled thread, frame, or map from [frame](../frame/SKILL.md) or [wayfind](../wayfind/SKILL.md).
+1. Check lazily for `GLOSSARY.md`, `DECISIONS.md`, and `STATE.md` per `references/MEMORY-SCHEMAS.md`.
+2. Read the current settled thread, frame, or map from `frame` or `wayfind`.
 3. **HARD STOP on re-interviewing settled choices:** Do NOT interrogate the user about goals or premises already settled in the conversation. Quiz ONLY on **milestone granularity** and **dependency ordering** if genuinely ambiguous.
 
 ## AI Responsibilities
@@ -35,7 +35,7 @@ The AI owns structural decomposition, dependency graph integrity, protection bou
    - Each milestone states:
      - **Objective:** Concrete outcome, using `GLOSSARY.md` terms.
      - **Blocked By / Unlocks:** Exact DAG dependencies.
-     - **Progress Verification Milestone:** Independent proof checking whether `M_k` truly landed (applying [prove-it-works.md](../../principles/prove-it-works.md) — never "worked on it").
+     - **Progress Verification Milestone:** Independent proof checking whether `M_k` truly landed (applying `references/principles/prove-it-works.md`, never "worked on it").
      - **Rollback / Reversibility:** Tier 1/2/3 classification + exact undo move if Tier 2/3.
    *(Exception: for wide mechanical sweeps across many uniform items, use safe `expand -> migrate -> remove` phases so nothing breaks mid-flight.)*
 5. **Confirm Granularity & Order:** Present the draft attack graph and ask ONLY whether any milestone is too coarse, too fine, or mis-ordered.
@@ -60,5 +60,5 @@ The AI owns structural decomposition, dependency graph integrity, protection bou
 ## Failure and Exit Criteria
 
 - **DONE:** Clear direction fixed, protected zones and Out of Scope explicit, vertical milestones carry dependency edges + objective verification proofs + rollback notes, and user confirms granularity.
-- **BLOCKED:** Underlying goal or immovable constraints are still blurry or contested; route back to [frame](../frame/SKILL.md) before granulating.
+- **BLOCKED:** Underlying goal or immovable constraints are still blurry or contested; route back to `frame` before granulating.
 - **Self-Rejection Trap:** Automatically reject if you turned this into a bloated 10-page bureaucratic spec, sliced milestones horizontally into fake activity phases ("Phase 1: think, Phase 2: write"), omitted "Do Not Touch", or re-asked settled framing questions.

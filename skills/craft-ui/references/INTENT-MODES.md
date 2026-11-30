@@ -13,7 +13,7 @@ Classify EVERY individual surface (or distinct region on a hybrid page) before m
 
 ## 2. Operate (Apps, Dashboards, Control Panels, Builders, Tools)
 - **Visitor Job:** Execute tasks repeatedly with speed, accuracy, and trust.
-- **Role of Visual World:** Restrained and earned. **World lends ONLY 4 things:** type family, palette, spacing density, and *one* signature structural move — NEVER invent weird nav, unconventional forms, or hidden controls.
+- **Role of Visual World:** Restrained and earned. **World lends ONLY 4 things:** type family, palette, spacing density, and *one* signature structural move. NEVER invent weird nav, unconventional forms, or hidden controls.
 - **Rules:**
   - Failure mode is *strangeness without purpose*, not visual calm.
   - Fixed compact `rem` scale (`1.125-1.2` modular ratio), high scanability, tabular numbers, unambiguous labels.

@@ -1,6 +1,6 @@
 # Problem-Solver Skills
 
-A 25-skill, 13-principle **cognitive exoskeleton engineered for human–LLM symbiosis** — never an LLM takeover.
+A 25-skill, 13-principle **cognitive exoskeleton engineered for human-LLM symbiosis**, never an LLM takeover.
 
 Most AI skill suites either turn agents into compliant bots that agree with weak premises, or try to replace the human thinker with autonomous coding loops. `problem-solver-skills` is built for the opposite goal: amplifying human thinking 100x across startups, philosophical arguments, high-stakes family decisions, technical systems, and UI craft. You keep the steering wheel, judgment, and final calls; the LLM shoulders primary-source research, adversarial stress-testing, opportunity-cost mapping, universe-law checks, and zero-slop materialization.
 
@@ -10,64 +10,55 @@ Read [PHILOSOPHY.md](PHILOSOPHY.md) for the symbiosis thesis, [ARCHITECTURE.md](
 
 ## Installation (30-Second Setup)
 
-Standalone by design. Clone once, then link safely into any agent harness without overwriting existing skills.
+Each skill directory under `skills/` is **100% self-contained** for [`skills.sh`](https://skills.sh/) (bundling its own local `references/KERNEL.md`, `references/MEMORY-SCHEMAS.md`, and triggered principles with zero cross-directory relative links).
+
+### Recommended: `skills.sh` CLI (`npx skills`)
+
+Install all 25 skills into Claude Code, Cursor, Codex, Antigravity, or any supported agent harness in one command:
+
+```bash
+npx skills add manuothatceguy/problem-solver-skills
+```
+
+Install a single self-contained skill, preview the catalog, or update later:
+
+```bash
+npx skills add manuothatceguy/problem-solver-skills --list
+npx skills add manuothatceguy/problem-solver-skills --skill frame
+npx skills update
+```
+
+<details>
+<summary><strong>Manual / Offline Install (Git Clone + Symlinks)</strong></summary>
 
 ```bash
 git clone https://github.com/manuothatceguy/problem-solver-skills.git
 cd problem-solver-skills
-```
 
-<details>
-<summary><strong>Antigravity</strong></summary>
-
-```bash
-./scripts/install.sh --target antigravity
-```
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-```bash
+# Pick your target harness (antigravity | claude | codex | cursor | custom <dir>):
 ./scripts/install.sh --target claude
-```
-
-</details>
-
-<details>
-<summary><strong>Codex CLI</strong></summary>
-
-```bash
+./scripts/install.sh --target antigravity
 ./scripts/install.sh --target codex
-```
-
-</details>
-
-<details>
-<summary><strong>Cursor / Custom Directory</strong></summary>
-
-```bash
 ./scripts/install.sh --target cursor
-# Or specify any skills folder:
 ./scripts/install.sh --target custom /path/to/skills
-```
 
-Preview without making changes first via `./scripts/install.sh --dry-run --target claude`.
+# Preview without making changes first:
+./scripts/install.sh --dry-run --target claude
+```
 
 </details>
 
 ### Quickstart (First 3 Commands)
 
-1. **`/calibrate`** — Define your Mind Operating Contract (`TASTE.md`) — your business rules, where the business is your own brain: candor level, autonomy rules, and active principles.
-2. **`/compass`** — Orient any messy situation via the W's (`What`, `Who`, `Whose`, `Where`, `When`, `Why`, `Which`) without launching premature execution.
-3. **`/frame`** — Stress-test premises, split **Immutable Givens** from **Solvable Blockers**, and lock a real attack plan around your constraints.
+1. **`/calibrate`:** Define your Mind Operating Contract (`TASTE.md`), your business rules where the business is your own brain: candor level, autonomy rules, and active principles.
+2. **`/compass`:** Orient any messy situation via the W's (`What`, `Who`, `Whose`, `Where`, `When`, `Why`, `Which`) without launching premature execution.
+3. **`/frame`:** Stress-test premises, split **Immutable Givens** from **Solvable Blockers**, and lock a concrete attack plan around your constraints.
 
 ---
 
 ## What Makes This Different
 
-| Dimension | Coding / Agent-Takeover Skill Packs | `problem-solver-skills` (Human–LLM Symbiosis) |
+| Dimension | Coding / Agent-Takeover Skill Packs | `problem-solver-skills` (Human-LLM Symbiosis) |
 |---|---|---|
 | **Core Relationship** | Autonomous LLM takeover in closed code loops, or passive chat Q&A | **Cognitive exoskeleton:** amplifies human thinking 100x while keeping human agency sovereign |
 | **Domain Reach** | Software repos, PRs, Git worktrees, and CI workflows | **Universal:** startups, philosophy, relational dilemmas, systems debugging, and UI design |
@@ -166,9 +157,10 @@ Every skill inherits [`core/KERNEL.md`](core/KERNEL.md) (`<= 2,800` bytes) and d
 
 ## Verification
 
-Validate metadata, invocation parity, relative links, kernel byte ceiling, and zero slop leaks anytime:
+Validate metadata, invocation parity, self-contained reference sync, kernel byte ceiling, and zero slop leaks anytime:
 
 ```bash
+python3 scripts/sync_skills.py --check
 python3 scripts/validate_repo.py --all
 python3 -m unittest -v tests/test_validate_repo.py
 ```

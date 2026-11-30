@@ -7,13 +7,13 @@ description: "Operationalize the AI Epistemic Boundary whenever required truth l
 
 ## Mandate
 
-Demand 100x epistemic integrity at the exact frontier where AI capability stops. Guessing what a customer, co-founder, doctor, lawyer, or family member thinks is hallucination dressed as strategy. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md): NEVER fabricate or fill gaps that exceed AI visibility. Either craft a surgical message/questionnaire for the human who knows, OR lay out exact real-world steps for the user to observe ground truth directly.
+Demand 100x epistemic integrity at the exact frontier where AI capability stops. Guessing what a customer, co-founder, doctor, lawyer, or family member thinks is hallucination dressed as strategy. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`): NEVER fabricate or fill gaps that exceed AI visibility. Either craft a surgical message/questionnaire for the human who knows, OR lay out exact real-world steps for the user to observe ground truth directly.
 
 ## Entry Gate
 
-1. Trigger whenever [investigate](../investigate/SKILL.md), [frame](../frame/SKILL.md), [diagnose](../diagnose/SKILL.md), or any active skill hits a load-bearing fact held by an external human or unobservable offline reality.
+1. Trigger whenever `investigate`, `frame`, `diagnose`, or any active skill hits a load-bearing fact held by an external human or unobservable offline reality.
 2. **HARD STOP on subject interrogation:** Stop interrogating the current user about facts they do NOT possess. Switch immediately to preparing the outreach or observation plan.
-3. **HARD STOP on Tier 3 outreach:** Drafting a questionnaire or field steps is Tier 1; sending sensitive external messages or making binding inquiries is Tier 2/3 governed by [guard](../guard/SKILL.md).
+3. **HARD STOP on Tier 3 outreach:** Drafting a questionnaire or field steps is Tier 1; sending sensitive external messages or making binding inquiries is Tier 2/3 governed by `guard`.
 
 ## AI Responsibilities
 
@@ -38,7 +38,7 @@ Select Mode A or Mode B based on where the missing truth lives:
    - Add concise optional `_Why this matters:_` under sensitive or seemingly odd questions so trust rises.
    - Include explicit permission to say `"I don't know / need to check"`.
    - End with one open catch-all: `"What am I missing or forgetting to ask here?"`
-3. **Tone & Sensitivity Check:** If the context is relational/delicate or legal/negotiation-sensitive, run a quick pass against [guard](../guard/SKILL.md) and `quieter` / `clarify` principles from [sculpt](../sculpt/SKILL.md).
+3. **Tone & Sensitivity Check:** If the context is relational/delicate or legal/negotiation-sensitive, run a quick pass against `guard` and `quieter` / `clarify` principles from `sculpt`.
 
 ### Mode B: Real-World Field Verification Steps
 When truth requires direct physical/social observation (e.g., observing customer workflow, checking shelf prices, testing a face-to-face pitch, pulling an offline document):

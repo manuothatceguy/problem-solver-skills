@@ -1,14 +1,14 @@
 # Credits, Paradigm Shift & Lineage
 
-## The Paradigm Shift: From Agent Takeover to Human–LLM Symbiosis
+## The Paradigm Shift: From Agent Takeover to Human-LLM Symbiosis
 
-Most AI skill collections treat the LLM as an autonomous software developer operating inside Git repositories and CI pipelines — either replacing human judgment with automated build loops or answering prompts passively with generic cheerleading.
+Most AI skill collections treat the LLM as an autonomous software developer operating inside Git repositories and CI pipelines, either replacing human judgment with automated build loops or answering prompts passively with generic cheerleading.
 
 `problem-solver-skills` builds a completely different instrument: **a cognitive exoskeleton engineered for human + LLM symbiosis**. Rather than automating away human thinking, every skill amplifies the human's reasoning power across startups, philosophical inquiry, family and relational dilemmas, technical diagnosis, and visual craft. The human stays on the steering wheel (values, taste, risk appetite, final decisions); the LLM does exhaustive primary digging, lateral reframing, adversarial testing, reality checking, and zero-slop editing.
 
 ## Core Innovations in `problem-solver-skills`
 
-- **Principle #0 — Human–LLM Symbiosis Frame ([`core/KERNEL.md`](core/KERNEL.md)):** Constitutional compact explicitly forbidding LLM takeovers, compliant bot pacification, cognitive surrender, and bureaucratic sabotage while enforcing a 5-rung Certainty Ladder and 4-lane Sovereign Triage.
+- **Principle #0: Human-LLM Symbiosis Frame ([`core/KERNEL.md`](core/KERNEL.md)):** Constitutional compact explicitly forbidding LLM takeovers, compliant bot pacification, cognitive surrender, and bureaucratic sabotage while enforcing a 5-rung Certainty Ladder and 4-lane Sovereign Triage.
 - **Anti-Cognitive-Surrender Operationalization ([`no-cognitive-surrender.md`](principles/no-cognitive-surrender.md)):** Embeds critical-thinking mechanics directly into workflow gates: Hypothesis-First & Blind-Spot Passes ([`/double-click`](skills/double-click/SKILL.md), [`/frame`](skills/frame/SKILL.md)), Anti-Telephone-Decay ([`/investigate`](skills/investigate/SKILL.md)), Evidence-Before-Summary + Silent Decisions Disclosure + Green-Check Blind Spots ([`/execute`](skills/execute/SKILL.md)), `"Did we miss anything?"` + Ownership Quizzes ([`/audit`](skills/audit/SKILL.md)), and Skill-Atrophy / Orchestration-Tax audits ([`/calibrate`](skills/calibrate/SKILL.md)).
 - **Mind Operating Contract & Adaptive Principles ([`/calibrate`](skills/calibrate/SKILL.md)):** Encodes the business rules of your own mind so the AI adapts to your candor, thinking bias, autonomy rules, and configurable principle toggles rather than making you adapt to AI defaults.
 - **W's Time-and-Space Orientation ([`/compass`](skills/compass/SKILL.md)):** Grounds messy problems across `What, Who, Whose, Where, When, Why, Which` before routing or touching a single solution.

@@ -8,14 +8,14 @@ disable-model-invocation: true
 
 ## Mandate
 
-Demand 100x discipline in how skills themselves are designed. Bloated, vague, overlapping skills poison agent attention and degrade performance across the entire suite. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md) and [laziness-protocol.md](../../principles/laziness-protocol.md): only codify what earns its token cost, fix structural problems below the skill first, enforce progressive disclosure strictly, and validate every edited skill mechanically before landing.
+Demand 100x discipline in how skills themselves are designed. Bloated, vague, overlapping skills poison agent attention and degrade performance across the entire suite. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`) and `references/principles/laziness-protocol.md`: only codify what earns its token cost, fix structural problems below the skill first, enforce progressive disclosure strictly, and validate every edited skill mechanically before landing.
 
 ## Entry Gate
 
 1. Determine exact mode before writing a single line:
-   - **Mode A — Create New Skill:** Build a clean capability from verified workflow need.
-   - **Mode B — Distill Live Workflow (`skillify`):** Turn a proven, recently completed interactive workflow in this conversation into a repeatable skill (strip dead-end retries and chat chatter; extract only the working spine).
-   - **Mode C — Tighten / Edit Existing Skill:** Apply the 5-Step Edit Ladder + diet audit before cutting or expanding.
+   - **Mode A (Create New Skill):** Build a clean capability from verified workflow need.
+   - **Mode B (Distill Live Workflow, `skillify`):** Turn a proven, recently completed interactive workflow in this conversation into a repeatable skill (strip dead-end retries and chat chatter; extract only the working spine).
+   - **Mode C (Tighten / Edit Existing Skill):** Apply the 5-Step Edit Ladder + diet audit before cutting or expanding.
 2. Check existing skills in the repo to prevent duplicate triggers or overlapping domains.
 3. **HARD STOP against premature rules:** Do NOT add prose rules to a `SKILL.md` for a failure that belongs in a deterministic check, schema, validator, or script.
 
@@ -28,7 +28,7 @@ The AI protects context budget, clarity, and behavioral determinism across the s
 - Apply the **5-Step Edit Ladder** before modifying any skill:
   1. Fix it below the skill first (script/check/schema).
   2. Require real failure/eval evidence (`Earn Its Place`).
-  3. Edit in place — never append band-aid paragraphs (`one home per meaning`).
+  3. Edit in place; never append band-aid paragraphs (`one home per meaning`).
   4. Place at the lowest disclosure level.
   5. Write positive operational rules, never incident horror stories (avoid negative `"elephant"` phrasing where positive imperatives work cleanly).
 - Enforce the **6-Section 100x Contract**, `SKILL.md` <= `14 KB`, and exact `agents/openai.yaml` 1:1 invocation parity.
@@ -41,7 +41,7 @@ The AI protects context budget, clarity, and behavioral determinism across the s
    Never create overlapping description triggers with sibling skills.
 2. **Distill Spine (If Mode B Workflow Compilation):** Extract ONLY verified working steps, inputs, boundaries, and outputs from the real run; isolate variable user data from invariant skill logic.
 3. **Author / Edit with Mandatory Contract:** Every `skills/<name>/SKILL.md` MUST contain these exact H2 headings:
-   - `## Mandate` (link `../../core/KERNEL.md`, 100x bar vs 2x failure)
+   - `## Mandate` (reference `references/KERNEL.md`, 100x bar vs 2x failure)
    - `## Entry Gate` (lazy memory checks + explicit HARD STOPs)
    - `## AI Responsibilities` (heavy lifting owned by AI)
    - `## Protocol` (numbered unambiguous steps + branches)
@@ -66,5 +66,5 @@ The AI protects context budget, clarity, and behavioral determinism across the s
 ## Failure and Exit Criteria
 
 - **DONE:** Skill honors all 6 mandatory H2 sections, invocation parity matches `agents/openai.yaml`, zero broken relative references or AI-slop words exist, and real validation passes cleanly.
-- **BLOCKED:** Proposed skill duplicates an existing skill or encodes a broken unverified workflow; merge/sharpen in [frame](../frame/SKILL.md) or [calibrate](../calibrate/SKILL.md) first.
+- **BLOCKED:** Proposed skill duplicates an existing skill or encodes a broken unverified workflow; merge/sharpen in `frame` or `calibrate` first.
 - **Self-Rejection Trap:** Automatically reject if you wrote vague platitudes ("be thoughtful"), duplicated rules across two skills instead of linking, omitted `agents/openai.yaml` parity, forgot to test a distilled workflow on a real case, or bloated `SKILL.md` past `14 KB`.

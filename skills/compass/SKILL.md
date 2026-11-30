@@ -8,12 +8,12 @@ disable-model-invocation: true
 
 ## Mandate
 
-Demand 100x orientation before action. Most wasted effort comes from running full speed inside the wrong coordinates. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md): amplify human judgment without starting execution behind the user's back or flooding them with an index dump. A 2x router names a command from memory; a 100x compass locates the user in reality first and routes strictly from verified skill files.
+Demand 100x orientation before action. Most wasted effort comes from running full speed inside the wrong coordinates. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`): amplify human judgment without starting execution behind the user's back or flooding them with an index dump. A 2x router names a command from memory; a 100x compass locates the user in reality first and routes strictly from verified skill files.
 
 ## Entry Gate
 
-1. Check lazily for `TASTE.md`, `GLOSSARY.md`, `DECISIONS.md`, and `STATE.md` per [MEMORY-SCHEMAS.md](../../core/MEMORY-SCHEMAS.md). Read only what applies; create zero files here.
-2. **HARD STOP against memory-guessing:** Never summarize or recommend a target skill from memory. Before quoting any skill's behavior, read its `../<skill>/SKILL.md` directly.
+1. Check lazily for `TASTE.md`, `GLOSSARY.md`, `DECISIONS.md`, and `STATE.md` per `references/MEMORY-SCHEMAS.md`. Read only what applies; create zero files here.
+2. **HARD STOP against memory-guessing:** Never summarize or recommend a target skill from memory. Before quoting any skill's behavior, read that skill's `SKILL.md` directly.
 3. **HARD STOP against unrequested execution:** Orientation is read-only. Never start building, editing, or dispatching heavy work during `/compass`.
 
 ## AI Responsibilities
@@ -39,8 +39,8 @@ The AI owns 100% of coordinate extraction, posture classification, fog sizing, a
    - **Posture:** `Venture/Reality` | `Conceptual/Philosophical` | `Relational/Human` | `Creative/UI` | `Technical/Systems`.
    - **Fog Level:** `Low` (clear target) | `Medium` (contested premises) | `High` (multi-session unknown).
    - **Stakes & Reversibility:** `Tier 1 Sandbox` | `Tier 2 Costly` | `Tier 3 One-Way Door`.
-3. **Verify Target Skills:** Read the candidate `../<skill>/SKILL.md` files directly to verify entry gates and fit.
-4. **Select Route & Tracks:** Recommend one immediate entry command plus the minimal downstream chain (max 3-4 steps), highlighting both Fast Track and 100x Deep Track. If any target rule feels overly rigid, note [break-one-rule.md](../../principles/break-one-rule.md).
+3. **Verify Target Skills:** Read each candidate skill's `SKILL.md` directly to verify entry gates and fit.
+4. **Select Route & Tracks:** Recommend one immediate entry command plus the minimal downstream chain (max 3-4 steps), highlighting both Fast Track and 100x Deep Track. If any target rule feels overly rigid, note `references/principles/break-one-rule.md`.
 5. **Hand Over the Steering Wheel:** Present the recommendation and wait for the user's command or `"go with X"`.
 
 ## Output Contract

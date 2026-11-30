@@ -8,6 +8,12 @@ import re
 import sys
 from pathlib import Path
 
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from sync_skills import sync_repo
+
 ROOT = Path(__file__).resolve().parents[1]
 
 KERNEL_MAX_BYTES = 2800
@@ -34,7 +40,9 @@ BANNED_SLOP_PATTERNS = (
     re.compile(r"\bfurthermore\b", re.IGNORECASE),
     re.compile(r"\bmoreover\b", re.IGNORECASE),
     re.compile(r"\butilize\b", re.IGNORECASE),
+    re.compile(r"\bseamless(?:ly)?\b", re.IGNORECASE),
     re.compile(r"i hope this helps", re.IGNORECASE),
+    re.compile(r"—"),
 )
 
 REQUIRED_BANLIST_ITEMS = (
@@ -61,6 +69,8 @@ REQUIRED_BANLIST_ITEMS = (
 )
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+REF_PATH_RE = re.compile(r"`(references/[A-Za-z0-9_./-]+\.md)`")
+PARENT_PATH_RE = re.compile(r"(?:^|[\s(`\"'])\.\./")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 HEADER_RE = re.compile(r"^##\s+.+$", re.MULTILINE)
 
@@ -126,6 +136,43 @@ def check_relative_links(md_path: Path, root: Path, content: str | None = None) 
     return errors
 
 
+def check_no_relative_links(md_path: Path, root: Path, content: str | None = None) -> list[str]:
+    """Forbid relative markdown links and parent-directory paths inside portable skill/core/principle files."""
+    text = content if content is not None else md_path.read_text(encoding="utf-8")
+    body = lines_outside_fences(text)
+    rel = md_path.relative_to(root).as_posix()
+    errors: list[str] = []
+    for match in LINK_RE.finditer(body):
+        raw_target = match.group(1).strip().split("#", 1)[0].strip()
+        if not raw_target:
+            continue
+        if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", raw_target) or raw_target.startswith("//"):
+            continue
+        errors.append(f"{rel}: relative markdown link '{raw_target}' is forbidden in self-contained skill files")
+    if PARENT_PATH_RE.search(body):
+        errors.append(f"{rel}: parent-directory path '../' is forbidden in self-contained skill files")
+    return errors
+
+
+def check_local_references(md_path: Path, skill_dir: Path, root: Path, content: str | None = None) -> list[str]:
+    """Ensure every backticked references/*.md path exists inside the skill directory."""
+    text = content if content is not None else md_path.read_text(encoding="utf-8")
+    body = lines_outside_fences(text)
+    rel = md_path.relative_to(root).as_posix()
+    errors: list[str] = []
+    for match in REF_PATH_RE.finditer(body):
+        ref_rel = match.group(1)
+        resolved = (skill_dir / ref_rel).resolve()
+        try:
+            resolved.relative_to(skill_dir.resolve())
+        except ValueError:
+            errors.append(f"{rel}: reference path '{ref_rel}' escapes skill directory")
+            continue
+        if not resolved.is_file():
+            errors.append(f"{rel}: missing bundled reference '{ref_rel}'")
+    return errors
+
+
 def check_slop_words(md_path: Path, root: Path, text: str) -> list[str]:
     """Fail if any banned AI-slop phrase leaks into protected markdown files."""
     rel = md_path.relative_to(root).as_posix()
@@ -148,7 +195,7 @@ def validate_kernel(root: Path) -> list[str]:
     if len(raw) > KERNEL_MAX_BYTES:
         errors.append(f"core/KERNEL.md: {len(raw)} bytes exceeds {KERNEL_MAX_BYTES}-byte limit")
     text = raw.decode("utf-8")
-    errors.extend(check_relative_links(kernel, root, text))
+    errors.extend(check_no_relative_links(kernel, root, text))
     errors.extend(check_slop_words(kernel, root, text))
     return errors
 
@@ -161,7 +208,7 @@ def validate_principles(root: Path) -> list[str]:
         return ["principles/REGISTRY.md: missing registry"]
     reg_text = registry.read_text(encoding="utf-8")
     errors: list[str] = []
-    errors.extend(check_relative_links(registry, root, reg_text))
+    errors.extend(check_no_relative_links(registry, root, reg_text))
     errors.extend(check_slop_words(registry, root, reg_text))
 
     modules = sorted(p for p in pdir.glob("*.md") if p.name != "REGISTRY.md")
@@ -172,7 +219,7 @@ def validate_principles(root: Path) -> list[str]:
         if mod.name not in reg_text:
             errors.append(f"principles/{mod.name}: orphan principle not listed in REGISTRY.md")
         mod_text = mod.read_text(encoding="utf-8")
-        errors.extend(check_relative_links(mod, root, mod_text))
+        errors.extend(check_no_relative_links(mod, root, mod_text))
         errors.extend(check_slop_words(mod, root, mod_text))
     return errors
 
@@ -227,18 +274,20 @@ def validate_skill_dir(skill_dir: Path, root: Path) -> tuple[list[str], bool]:
         if required_h2 not in headers:
             errors.append(f"{rel_prefix}/SKILL.md: missing mandatory section '{required_h2}'")
 
-    if "core/KERNEL.md" not in body:
-        errors.append(f"{rel_prefix}/SKILL.md: must reference core/KERNEL.md")
+    if "references/KERNEL.md" not in body:
+        errors.append(f"{rel_prefix}/SKILL.md: must reference references/KERNEL.md")
 
-    errors.extend(check_relative_links(skill_md, root, text))
+    errors.extend(check_no_relative_links(skill_md, root, text))
+    errors.extend(check_local_references(skill_md, skill_dir, root, text))
     errors.extend(check_slop_words(skill_md, root, text))
     errors.extend(validate_openai_yaml(skill_dir / "agents" / "openai.yaml", user_invoked, rel_prefix))
 
     refs_dir = skill_dir / "references"
     if refs_dir.is_dir():
-        for ref_md in sorted(refs_dir.glob("*.md")):
+        for ref_md in sorted(refs_dir.rglob("*.md")):
             ref_text = ref_md.read_text(encoding="utf-8")
-            errors.extend(check_relative_links(ref_md, root, ref_text))
+            errors.extend(check_no_relative_links(ref_md, root, ref_text))
+            errors.extend(check_local_references(ref_md, skill_dir, root, ref_text))
             errors.extend(check_slop_words(ref_md, root, ref_text))
 
     return errors, user_invoked
@@ -291,13 +340,19 @@ def validate_all(root: Path = ROOT) -> list[str]:
             f"found user={user_count}, model={model_count}"
         )
 
-    for md in sorted(list(root.glob("*.md")) + list((root / "core").glob("*.md"))):
-        if md.name == "KERNEL.md" and md.parent.name == "core":
-            continue
+    for md in sorted(root.glob("*.md")):
         text = md.read_text(encoding="utf-8")
         errors.extend(check_relative_links(md, root, text))
         errors.extend(check_slop_words(md, root, text))
 
+    for md in sorted((root / "core").glob("*.md")):
+        if md.name == "KERNEL.md":
+            continue
+        text = md.read_text(encoding="utf-8")
+        errors.extend(check_no_relative_links(md, root, text))
+        errors.extend(check_slop_words(md, root, text))
+
+    errors.extend(sync_repo(root, check_only=True))
     errors.extend(validate_special_contracts(root))
     return errors
 

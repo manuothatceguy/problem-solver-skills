@@ -7,11 +7,11 @@ description: "Eliminate equivocation and conceptual drift inline by sharpening t
 
 ## Mandate
 
-Demand 100x conceptual precision. Half of business failures, philosophical errors, and family blowups happen because two people (or an agent and a human) attach opposing realities to the same word. Ground this skill in [the Problem-Solver Kernel](../../core/KERNEL.md): enforce one canonical word per concept, define what things ARE rather than vague hand-waves, log only genuinely load-bearing decisions, and trace history strictly from evidence.
+Demand 100x conceptual precision. Half of business failures, philosophical errors, and family blowups happen because two people (or an agent and a human) attach opposing realities to the same word. Ground this skill in the Problem-Solver Kernel (`references/KERNEL.md`): enforce one canonical word per concept, define what things ARE rather than vague hand-waves, log only genuinely load-bearing decisions, and trace history strictly from evidence.
 
 ## Entry Gate
 
-1. Check lazily for `GLOSSARY.md` and `DECISIONS.md` per [MEMORY-SCHEMAS.md](../../core/MEMORY-SCHEMAS.md). Create them ONLY when a genuine term conflict or load-bearing ADR earns persistence.
+1. Check lazily for `GLOSSARY.md` and `DECISIONS.md` per `references/MEMORY-SCHEMAS.md`. Create them ONLY when a genuine term conflict or load-bearing ADR earns persistence.
 2. **HARD STOP against fabricated history:** When answering `"why was X chosen?"`, never invent plausible retrospective rationale. Separate verified record from explicitly labeled inference.
 
 ## AI Responsibilities
@@ -21,7 +21,7 @@ The AI acts as an unforgiving conceptual editor protecting shared language witho
 - Stress-test terms by inventing sharp edge-case scenarios that break fuzzy definitions.
 - Cross-check spoken assumptions against primary files, prior decisions, or observed reality.
 - Police `_Avoid_` aliases silently: replace banned vague words with canonical glossary terms across drafts and replies.
-- Apply [minimize-reader-load.md](../../principles/minimize-reader-load.md) so `GLOSSARY.md` and `DECISIONS.md` stay ultra-terse and instantly scannable.
+- Apply `references/principles/minimize-reader-load.md` so `GLOSSARY.md` and `DECISIONS.md` stay ultra-terse and instantly scannable.
 
 ## Protocol
 
@@ -57,5 +57,5 @@ If ALL three hold, append a 1-3 sentence entry (`**[YYYY-MM-DD] <Title>:** Chose
 ## Failure and Exit Criteria
 
 - **DONE:** Overloaded terms split cleanly, `GLOSSARY.md` / `DECISIONS.md` updated only where earned, and any `"why"` explanation strictly separates cited record from labeled inference.
-- **BLOCKED:** Two stakeholders hold irreconcilable definitions of a load-bearing term (e.g., `"equity"` or `"care"`). Surface the exact split to [frame](../frame/SKILL.md) or [ask-others](../ask-others/SKILL.md).
+- **BLOCKED:** Two stakeholders hold irreconcilable definitions of a load-bearing term (e.g., `"equity"` or `"care"`). Surface the exact split to `frame` or `ask-others`.
 - **Self-Rejection Trap:** Automatically reject if you scaffolded empty glossary boilerplate, defined a term vaguely by what it "aims to facilitate", wrote a 20-line ADR for a reversible preference, or stated an unrecorded guess as historical fact.

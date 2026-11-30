@@ -1,6 +1,6 @@
 # Number & Benchmark Audit (7 Brutal Questions)
 
-Run all 7 questions on any statistic, financial projection, study claim, KPI win, or speed benchmark before citing or acting on it. Guided by [explain-the-number.md](../../../principles/explain-the-number.md).
+Run all 7 questions on any statistic, financial projection, study claim, KPI win, or speed benchmark before citing or acting on it. Guided by `references/principles/explain-the-number.md`.
 
 First, write the exact claim being tested in one falsifiable sentence (`"<Metric> moved from X to Y under condition C"`). For an explicit rough ballpark, one sample is permitted ONLY after checking Q4 and Q7 and labeling it `single-run ballpark`. Never make an irreversible or option-picking choice from a ballpark.
 
@@ -11,7 +11,7 @@ First, write the exact claim being tested in one falsifiable sentence (`"<Metric
 2. **Was the comparison fair and tuned?**
    Check whether Option A and Option B operated under equivalent realistic conditions (real users, production data, representative cohort, un-rigged baselines). Comparing an optimized proposal against an untuned sloppy baseline measures configuration neglect, not truth.
 3. **Does it break physical, financial, or arithmetic limits?**
-   Do raw sanity math on bandwidth, market size, unit margins, human hours, or conversion ceilings. If improving a piece representing `10%` of total cost/time yields a claimed `40%` total improvement, the number measured caching, double-counting, or a math bug — never trust it.
+   Do raw sanity math on bandwidth, market size, unit margins, human hours, or conversion ceilings. If improving a piece representing `10%` of total cost/time yields a claimed `40%` total improvement, the number measured caching, double-counting, or a math bug. Never trust it.
 4. **Did it hide errors, dropouts, or exclusions?**
    Count failures, rejected samples, churned users, censored data, and uncounted retries. Rejections are often fast and survivors distort averages. Recompute with failures included.
 5. **Does it reproduce across interleaved trials?**

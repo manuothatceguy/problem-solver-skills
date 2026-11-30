@@ -33,23 +33,24 @@ Level 3: Heavy rubrics (`skills/*/references/*.md`) + Configurable modules (`pri
 
 Instead of fragmenting state across Git hooks, SQLite databases, and scattered JSON logs, this suite relies on at most **4 plain Markdown files** in the active working directory ([`core/MEMORY-SCHEMAS.md`](core/MEMORY-SCHEMAS.md)), created ONLY when earned:
 
-1. **`TASTE.md`** — Mind Operating Contract (the business rules of your own brain) maintained by [`calibrate`](skills/calibrate/SKILL.md) (candor, thinking bias, autonomy rules, configurable principle toggles, and anti-slop overrides).
-2. **`GLOSSARY.md`** — Canonical conceptual definitions + `_Avoid_` banned aliases maintained inline by [`lexicon`](skills/lexicon/SKILL.md).
-3. **`DECISIONS.md`** — Load-bearing 1-3 sentence ADRs, durable `Out of Scope` rejections, and `Shortcut Debt Ledger` entries with expiry triggers.
-4. **`STATE.md`** — Append-only [`checkpoint`](skills/checkpoint/SKILL.md) snapshots (`Abstract` + `Top 5 Most Important` + `Bottom 3 Least Important`), [`wayfind`](skills/wayfind/SKILL.md) step trails, and pruned `Durable Learnings`.
+1. **`TASTE.md`:** Mind Operating Contract (the business rules of your own brain) maintained by [`calibrate`](skills/calibrate/SKILL.md) (candor, thinking bias, autonomy rules, configurable principle toggles, and anti-slop overrides).
+2. **`GLOSSARY.md`:** Canonical conceptual definitions + `_Avoid_` banned aliases maintained inline by [`lexicon`](skills/lexicon/SKILL.md).
+3. **`DECISIONS.md`:** Load-bearing 1-3 sentence ADRs, durable `Out of Scope` rejections, and `Shortcut Debt Ledger` entries with expiry triggers.
+4. **`STATE.md`:** Append-only [`checkpoint`](skills/checkpoint/SKILL.md) snapshots (`Abstract` + `Top 5 Most Important` + `Bottom 3 Least Important`), [`wayfind`](skills/wayfind/SKILL.md) step trails, and pruned `Durable Learnings`.
 
 Zero Git dependency: works equally inside a software repository, a startup planning folder, a personal study workspace, or a plain scratch directory.
 
-## 4. Standalone Outward, Composable Inward
+## 4. Standalone Outward, Composable Inward (`skills.sh` Ready)
 
-- **Zero mandatory external plugins:** Every skill runs 100% natively using files shipped in this repository. Where optional local tools (visual linters, diagram renderers, browsers) exist, skills detect them opportunistically and fall back cleanly when absent.
-- **Relative internal pointers:** Skills compose via exact relative Markdown links (`../investigate/SKILL.md`, `../../core/KERNEL.md`), never duplicating sibling logic.
+- **Zero mandatory external plugins:** Every skill runs 100% natively using files shipped inside its own directory. Where optional local tools (visual linters, diagram renderers, browsers) exist, skills detect them opportunistically and fall back cleanly when absent.
+- **Self-contained packaging (zero relative links):** `npx skills add` installs individual `skills/<name>/` folders without the repo root. Canonical shared files live in `core/` and `principles/` as the single source of truth and are mirrored deterministically into each skill's local `references/` folder by [`scripts/sync_skills.py`](scripts/sync_skills.py). Inside `skills/`, local references use plain skill-root paths (`references/KERNEL.md`, `references/principles/<id>.md`), and sibling skills are referenced by skill name (`investigate`, `lexicon`, `guard`) rather than `../` links.
 
 ## 5. Mechanical Quality Gates
 
-Prose discipline decays without structural checks. [`scripts/validate_repo.py`](scripts/validate_repo.py) and [`tests/test_validate_repo.py`](tests/test_validate_repo.py) verify automatically:
+Prose discipline decays without structural checks. [`scripts/sync_skills.py`](scripts/sync_skills.py), [`scripts/validate_repo.py`](scripts/validate_repo.py), and [`tests/test_validate_repo.py`](tests/test_validate_repo.py) verify automatically:
 - `core/KERNEL.md` stays within its strict `<= 2,800`-byte ceiling.
 - All 13 modules in `principles/` are registered in `principles/REGISTRY.md` with zero orphans.
-- Every `SKILL.md` passes YAML validation, contains all 6 mandatory H2 sections, links to `core/KERNEL.md`, stays under `14 KB`, and matches `agents/openai.yaml` invocation parity 1:1.
-- Every relative Markdown link outside code fences across the entire repo resolves on disk.
+- Every `SKILL.md` passes YAML validation, contains all 6 mandatory H2 sections, references `references/KERNEL.md`, stays under `14 KB`, and matches `agents/openai.yaml` invocation parity 1:1.
+- Zero relative Markdown links or `../` paths exist inside `skills/`, `core/`, or `principles/`, every backticked `references/*.md` path resolves inside its skill directory, and every bundled reference matches its canonical source byte-for-byte.
+- Every relative Markdown link in root docs resolves on disk.
 - Zero banned AI-slop filler words leak into skill specs or root docs, and `skills/unslop/references/BANLIST.md` preserves all 20 required bans intact.
