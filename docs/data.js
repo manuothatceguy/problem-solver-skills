@@ -162,9 +162,9 @@ window.PSS_I18N = {
           {
             cmd: '/craft-ui',
             invoke: 'User',
-            when: 'You are designing a new interface or replacing a generic template with a product-specific visual system.',
+            when: 'You are building a web app, 16:9 HTML deck, editorial/code diagram, 3D scroll world, or site clone.',
             prompt: '/craft-ui Design a documentation site and PDF guide. Lock Operate + Read modes and ban dark neon, cream grounds, and 3 icon cards.',
-            output: 'Locked surface intent modes, burned category defaults, 19 tactile engineering rules, and a DESIGN.md contract.'
+            output: 'Business-kind and surface modes locked, 7 visual modes, 19 tactile rules, and 3-layer DESIGN.md contract.'
           },
           {
             cmd: '/unslop',
@@ -244,7 +244,7 @@ window.PSS_I18N = {
             moment: 'Starting from a blank page',
             without: 'The model outputs a dark-mode hero with ambient purple glow, three icon cards, and invented performance numbers.',
             cmd: '/craft-ui',
-            after: 'Locks Operate and Read surface modes per region, burns three category defaults, and defines a Swiss token contract in DESIGN.md.'
+            after: 'Locks Business Kind and Operate/Read modes, burns three category clichés, and defines a 3-layer DESIGN.md contract.'
           },
           {
             moment: 'Checking live references without copying brands',
@@ -403,7 +403,7 @@ window.PSS_I18N = {
       { cmd: '/granulate', layer: 3, invoke: 'User', job: 'Turn a big goal into vertical verifiable milestones, protected invariants, and Out-of-Scope walls', notFor: 'Executing code directly (use /execute).', out: 'Ordered vertical slices with objective proof.' },
       { cmd: '/execute', layer: 3, invoke: 'User', job: 'Run the Did / Will Do / Can Do triad, verify independent proof, and debate Workflow Regrets', notFor: 'Open-ended ideation.', out: 'Triad report, silent-decision log, verified delivery.' },
       { cmd: '/guard', layer: 3, invoke: 'Model', job: 'Enforce governing laws of the active universe across 3 irreversibility tiers plus optional Scope Freeze', notFor: 'Aesthetic preferences.', out: 'Hard-stop check before irreversible commitments.' },
-      { cmd: '/craft-ui', layer: 4, invoke: 'User', job: 'Standalone UI studio: surface intent modes, anti-convergence, 19 tactile rules, DESIGN.md, 1:1 mode', notFor: 'Copy-only cleanup on finished pages (use /unslop).', out: 'Implemented UI + living DESIGN.md contract.' },
+      { cmd: '/craft-ui', layer: 4, invoke: 'User', job: '7-mode UI studio: web/apps, 16:9 decks, SVG/code diagrams, 3D scroll, cloning, DESIGN.md, harnesses', notFor: 'Copy-only cleanup on finished pages (use /unslop).', out: 'Verified UI + 3-layer DESIGN.md.' },
       { cmd: '/sculpt', layer: 4, invoke: 'User', job: 'Apply 7 dialectical verbs (distill, bolder, quieter, clarify, delight, harden, polish)', notFor: 'Greenfield identity creation.', out: 'Surgical refinement across UI or prose.' },
       { cmd: '/unslop', layer: 4, invoke: 'Model', job: 'Delete-first anti-slop scalpel: 20-item ban list, Real-State Test, and Zero-Invention Rewrite', notFor: 'Adding new features or redesigning layouts.', out: 'Cleaned artifact or CLEAN verdict.' },
       { cmd: '/materialize', layer: 4, invoke: 'User', job: 'Turn ideas into concrete tools, diagrams, docs, or reactive Decision Surfaces', notFor: 'Staying in abstract discussion.', out: 'Working artifact or interactive Decision Surface.' },
@@ -585,9 +585,9 @@ window.PSS_I18N = {
           {
             cmd: '/craft-ui',
             invoke: 'User',
-            when: 'Estás diseñando una interfaz nueva o reemplazando una plantilla genérica por un sistema visual propio.',
+            when: 'Estás construyendo una web/app, deck HTML 16:9, diagrama SVG/código, scroll 3D o clon de sitio.',
             prompt: '/craft-ui Diseñá una web de documentación y guía PDF. Fijá modos Operate + Read y prohibí neón oscuro, fondos crema y 3 cards con íconos.',
-            output: 'Modos de superficie cerrados, clichés descartados, 19 reglas táctiles aplicadas y contrato DESIGN.md.'
+            output: 'Modo de negocio y superficie fijados, 7 modos visuales, 19 reglas táctiles y DESIGN.md de 3 capas.'
           },
           {
             cmd: '/unslop',
@@ -667,7 +667,7 @@ window.PSS_I18N = {
             moment: 'Arrancar desde una página en blanco',
             without: 'El modelo entrega un hero oscuro con brillo violeta, tres cards con íconos y métricas inventadas.',
             cmd: '/craft-ui',
-            after: 'Fija modos Operate y Read por región, quema tres clichés de categoría y define un contrato suizo en DESIGN.md.'
+            after: 'Fija tipo de negocio y modos Operate/Read, quema tres clichés y define un contrato DESIGN.md de 3 capas.'
           },
           {
             moment: 'Revisar referencias reales sin copiar marcas',
@@ -826,7 +826,7 @@ window.PSS_I18N = {
       { cmd: '/granulate', layer: 3, invoke: 'User', job: 'Convertir una meta grande en hitos verticales verificables, invariantes y muros Out-of-Scope', notFor: 'Ejecutar código directamente (usá /execute).', out: 'Slices verticales ordenados con prueba objetiva.' },
       { cmd: '/execute', layer: 3, invoke: 'User', job: 'Correr la tríada Did / Will Do / Can Do, verificar pruebas independientes y debatir Workflow Regrets', notFor: 'Ideación abierta.', out: 'Reporte de tríada, decisiones silenciosas y entrega.' },
       { cmd: '/guard', layer: 3, invoke: 'Model', job: 'Aplicar leyes reales de caja, tiempo, normativa y confianza en 3 niveles de irreversibilidad', notFor: 'Preferencias estéticas.', out: 'Freno obligatorio ante puertas de un solo sentido.' },
-      { cmd: '/craft-ui', layer: 4, invoke: 'User', job: 'Estudio UI standalone: modos de superficie, anti-convergencia, 19 reglas táctiles y DESIGN.md', notFor: 'Solo limpiar texto en pantallas terminadas (usá /unslop).', out: 'UI implementada y contrato DESIGN.md.' },
+      { cmd: '/craft-ui', layer: 4, invoke: 'User', job: 'Estudio UI en 7 modos: web/apps, decks 16:9, diagramas SVG/código, scroll 3D, clonado, DESIGN.md y harnesses', notFor: 'Solo limpiar texto en pantallas terminadas (usá /unslop).', out: 'UI verificada y DESIGN.md en 3 capas.' },
       { cmd: '/sculpt', layer: 4, invoke: 'User', job: 'Aplicar 7 verbos dialécticos (distill, bolder, quieter, clarify, delight, harden, polish)', notFor: 'Crear identidad desde cero.', out: 'Refinamiento puntual en UI o texto.' },
       { cmd: '/unslop', layer: 4, invoke: 'Model', job: 'Bisturí anti-slop por eliminación: banlist de 20 ítems, Real-State Test y reescritura sin inventar', notFor: 'Agregar features o rediseñar layouts.', out: 'Artefacto limpio o veredicto CLEAN.' },
       { cmd: '/materialize', layer: 4, invoke: 'User', job: 'Convertir ideas en herramientas concretas, diagramas, documentos o Decision Surfaces reactivas', notFor: 'Quedarse en discusión abstracta.', out: 'Entregable funcional o Decision Surface.' },

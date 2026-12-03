@@ -86,7 +86,7 @@ Long tasks turn into bloated checklists that violate real-world cash, legal, tim
 
 ### #4: AI Slop Prose & Generic Interfaces
 Unchecked LLMs ship cream backgrounds, sparkle icons, fake stats, and synthetic essays.
-- **The Fix:** [`/craft-ui`](skills/craft-ui/SKILL.md) locks surface intent modes and 19 tactile engineering rules; [`/sculpt`](skills/sculpt/SKILL.md) gives you 7 surgical verbs (`distill`, `bolder`, `quieter`, `clarify`, `delight`, `harden`, `polish`) for both UI and prose; [`/unslop`](skills/unslop/SKILL.md) enforces a 20-item visual/copy banlist plus Zero-Invention Rewrite; [`/materialize`](skills/materialize/SKILL.md) proposes and builds the concrete artifact.
+- **The Fix:** [`/craft-ui`](skills/craft-ui/SKILL.md) covers 7 UI modes (web/apps with Business-Kind & Surface Intent, fixed-16:9 HTML slide decks, 54 editorial SVG & code-backed architecture diagrams, 3D scroll flights, 1:1/live-URL site clones, 3-layer `DESIGN.md` extraction, and 7-domain/component harnesses) backed by 19 tactile engineering rules; [`/sculpt`](skills/sculpt/SKILL.md) gives you 7 surgical verbs (`distill`, `bolder`, `quieter`, `clarify`, `delight`, `harden`, `polish`) for both UI and prose; [`/unslop`](skills/unslop/SKILL.md) enforces a 20-item visual/copy banlist plus Zero-Invention Rewrite; [`/materialize`](skills/materialize/SKILL.md) proposes and builds the concrete artifact.
 
 ### #5: Context Rot, Cognitive Surrender & Uncompounded Judgment
 Fluent AI outputs invite passive rubber-stamping, summary-of-summaries decay, and forgotten lessons between sessions.
@@ -134,7 +134,7 @@ Skills split strictly on invocation ([ARCHITECTURE.md](ARCHITECTURE.md)): **18 U
 ### Layer 4: Craft, Sculpting, Anti-Slop & Materialization
 | Skill | Invoke | When to Use |
 |---|---|---|
-| [`craft-ui`](skills/craft-ui/SKILL.md) | User | Standalone UI studio: surface intent modes, anti-convergence, 19 tactile rules, `DESIGN.md`, 1:1 mode |
+| [`craft-ui`](skills/craft-ui/SKILL.md) | User | 7-mode UI studio: web/apps, 16:9 decks, SVG/code diagrams, 3D scroll, cloning, `DESIGN.md`, harnesses |
 | [`sculpt`](skills/sculpt/SKILL.md) | User | Apply 7 dialectical verbs (`distill`, `bolder`, `quieter`, `clarify`, `delight`, `harden`, `polish`) |
 | [`unslop`](skills/unslop/SKILL.md) | Model | Delete-first anti-slop scalpel: proposed 20-item ban list (customizable in `TASTE.md`), Real-State Test, Zero-Invention Rewrite |
 | [`materialize`](skills/materialize/SKILL.md) | User | Turn ideas into concrete tools, diagrams, docs, or reactive Decision Surfaces (proposes interfaces when unspecified) |

@@ -131,6 +131,55 @@ class ValidateRepoTests(unittest.TestCase):
             errors = validate_repo.validate_all(repo)
             self.assertTrue(any("slop" in err for err in errors))
 
+    def test_catches_unreferenced_local_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = copy_repo(Path(tmp))
+            orphan = repo / "skills" / "human" / "references" / "ORPHAN.md"
+            orphan.write_text("# Orphan\n", encoding="utf-8")
+
+            errors = validate_repo.validate_all(repo)
+            self.assertTrue(any("ORPHAN.md" in err and "unreferenced" in err for err in errors))
+
+    def test_unreferenced_local_reference_edge_cases(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = copy_repo(Path(tmp))
+            skill_dir = repo / "skills" / "human"
+            skill_md = skill_dir / "SKILL.md"
+            refs_dir = skill_dir / "references"
+
+            # 1. Transitive chain SKILL.md -> A.md -> B.md passes cleanly.
+            (refs_dir / "A.md").write_text("# A\nRead `references/B.md`.\n", encoding="utf-8")
+            (refs_dir / "B.md").write_text("# B\nLeaf reference.\n", encoding="utf-8")
+            orig_skill = skill_md.read_text(encoding="utf-8")
+            skill_md.write_text(orig_skill + "\nSee `references/A.md`.\n", encoding="utf-8")
+            self.assertEqual(validate_repo.validate_all(repo), [])
+
+            # 2. Unreachable self-referential cycle CYC1 <-> CYC2 is caught.
+            (refs_dir / "CYC1.md").write_text("# C1\nSee `references/CYC2.md`.\n", encoding="utf-8")
+            (refs_dir / "CYC2.md").write_text("# C2\nSee `references/CYC1.md`.\n", encoding="utf-8")
+            errors = validate_repo.validate_all(repo)
+            self.assertTrue(any("CYC1.md" in err and "unreferenced" in err for err in errors))
+            self.assertTrue(any("CYC2.md" in err and "unreferenced" in err for err in errors))
+            (refs_dir / "CYC1.md").unlink()
+            (refs_dir / "CYC2.md").unlink()
+
+            # 3. Frontmatter-only and fenced-only mentions do not count as reachable or syncable.
+            (refs_dir / "FM.md").write_text("# FM\n", encoding="utf-8")
+            (refs_dir / "FENCED.md").write_text("# FENCED\n", encoding="utf-8")
+            fm_skill = orig_skill.replace(
+                "disable-model-invocation: true",
+                "disable-model-invocation: true\nnote: \"`references/FM.md`\"",
+                1,
+            )
+            fm_skill += "\n```markdown\n`references/FENCED.md`\n`references/MEMORY-SCHEMAS.md`\n```\n"
+            skill_md.write_text(fm_skill, encoding="utf-8")
+
+            errors = validate_repo.validate_all(repo)
+            self.assertTrue(any("FM.md" in err and "unreferenced" in err for err in errors))
+            self.assertTrue(any("FENCED.md" in err and "unreferenced" in err for err in errors))
+            expected_sync = validate_repo.sync_repo.__globals__["compute_expected_sync_map"](repo, skill_dir)
+            self.assertNotIn(refs_dir / "MEMORY-SCHEMAS.md", expected_sync)
+
 
 if __name__ == "__main__":
     unittest.main()

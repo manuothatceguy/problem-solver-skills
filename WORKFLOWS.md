@@ -54,9 +54,9 @@ Five worked trajectories showing how identical cognitive primitives scale cleanl
 ---
 
 ## 5. Designing & Shipping a Non-Slop UI / Interactive Product
-*Example: Building a web dashboard + high-converting landing page.*
+*Example: Building a web dashboard + high-converting landing page (or deck, diagram, 3D scroll, or site clone).*
 
-1. **`/craft-ui`:** Lock surface modes per region (`Persuade` for landing, `Operate` for dashboard); explicitly name and burn 3 category AI defaults (e.g., purple glow + 3 icon cards + Instrument Serif).
-2. **`/investigate`:** Inspect 2-3 live domain references by state/job; list specific structural patterns borrowed vs brand flourishes NOT to copy.
-3. **`/diverge` -> `/craft-ui`:** Draft 3 orthogonal layouts passing Swap-the-Headline; build with all 19 tactile craft laws (`tabular-nums`, concentric radii, 5-state UI matrix) and record `Safe Choices vs Deliberate Risks` in `DESIGN.md`.
-4. **`/unslop` -> `/sculpt` (`polish` + `harden`) -> `/audit`:** Strip every unwaived item from the proposed 20-item ban list + fake `"LIVE"` telemetry dots; stress-test extreme text lengths, keyboard nav, and mobile overflow; gate ship on `overall = min(axes) >= 8/10`.
+1. **`/craft-ui`:** Run Brand-Truth Pre-Flight, lock Business Kind (`Software/Gaming/Hardware` vs `Product/Service/Place`), Surface Intent Mode (`Persuade` for landing, `Operate` for dashboard), and medium mode (`Mode A-G`); explicitly name and burn 3 category AI defaults (e.g., purple glow + 3 icon cards + Instrument Serif).
+2. **`/investigate`:** Inspect 0-3 live domain references by job; separate structural patterns borrowed from brand elements NOT to copy (or inspect visible computed styles, verified asset bytes, and the 5 motion drivers when cloning).
+3. **`/diverge` -> `/craft-ui`:** Draft 3 orthogonal concepts passing Swap-the-Headline; name the emergent macrostructure after designing, run the 6-axis `PHESRV` pre-emit critique, lock 3-layer tokens (`Primitive -> Semantic -> Component`) + `Safe Choices vs Deliberate Risks` in `DESIGN.md`, and build against all 19 tactile laws (`tabular-nums`, concentric radii, `bounce: 0` physics, 5-state UI matrix).
+4. **`/unslop` -> `/sculpt` (`polish` + `harden`) -> `/audit`:** Strip every unwaived banlist item + fake `"LIVE"` telemetry dots; verify across `1440 / 1024 / 768 / 390` viewports + `1280x800` fold (plus `break` / `state-machine` component harnesses); gate ship on `overall = min(axes) >= 8/10`.

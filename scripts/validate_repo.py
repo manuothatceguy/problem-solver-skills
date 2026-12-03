@@ -12,7 +12,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from sync_skills import sync_repo
+from sync_skills import lines_outside_fences, sync_repo
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,26 +71,7 @@ REQUIRED_BANLIST_ITEMS = (
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 REF_PATH_RE = re.compile(r"`(references/[A-Za-z0-9_./-]+\.md)`")
 PARENT_PATH_RE = re.compile(r"(?:^|[\s(`\"'])\.\./")
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
 HEADER_RE = re.compile(r"^##\s+.+$", re.MULTILINE)
-
-
-def lines_outside_fences(text: str) -> str:
-    """Return markdown lines outside fenced code blocks."""
-    kept: list[str] = []
-    active_fence: str | None = None
-    for line in text.splitlines():
-        match = FENCE_RE.match(line)
-        if match:
-            marker = match.group(1)
-            if active_fence is None:
-                active_fence = marker
-            elif active_fence == marker:
-                active_fence = None
-            continue
-        if active_fence is None:
-            kept.append(line)
-    return "\n".join(kept)
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str], str] | None:
@@ -170,6 +151,49 @@ def check_local_references(md_path: Path, skill_dir: Path, root: Path, content: 
             continue
         if not resolved.is_file():
             errors.append(f"{rel}: missing bundled reference '{ref_rel}'")
+    return errors
+
+
+def check_unreferenced_local_references(skill_dir: Path, root: Path) -> list[str]:
+    """Ensure every local reference file (excluding synced principles) is reachable from SKILL.md."""
+    refs_dir = skill_dir / "references"
+    skill_md = skill_dir / "SKILL.md"
+    if not refs_dir.is_dir() or not skill_md.is_file():
+        return []
+
+    refs_root = refs_dir.resolve()
+    reachable: set[Path] = set()
+    visited: set[Path] = set()
+    queue: list[Path] = [skill_md.resolve()]
+
+    while queue:
+        current = queue.pop(0)
+        if current in visited or not current.is_file():
+            continue
+        visited.add(current)
+        raw_text = current.read_text(encoding="utf-8")
+        if current == skill_md.resolve():
+            parsed = parse_frontmatter(raw_text)
+            raw_text = parsed[1] if parsed is not None else raw_text
+        body = lines_outside_fences(raw_text)
+        for match in REF_PATH_RE.finditer(body):
+            resolved = (skill_dir / match.group(1)).resolve()
+            try:
+                resolved.relative_to(refs_root)
+            except ValueError:
+                continue
+            if resolved.is_file() and resolved not in reachable:
+                reachable.add(resolved)
+                queue.append(resolved)
+
+    errors: list[str] = []
+    for ref_md in sorted(refs_dir.rglob("*.md")):
+        skill_rel = ref_md.relative_to(skill_dir).as_posix()
+        if skill_rel.startswith("references/principles/"):
+            continue
+        if ref_md.resolve() not in reachable:
+            rel = ref_md.relative_to(root).as_posix()
+            errors.append(f"{rel}: unreferenced local reference not linked from SKILL.md or reachable references")
     return errors
 
 
@@ -289,6 +313,7 @@ def validate_skill_dir(skill_dir: Path, root: Path) -> tuple[list[str], bool]:
             errors.extend(check_no_relative_links(ref_md, root, ref_text))
             errors.extend(check_local_references(ref_md, skill_dir, root, ref_text))
             errors.extend(check_slop_words(ref_md, root, ref_text))
+        errors.extend(check_unreferenced_local_references(skill_dir, root))
 
     return errors, user_invoked
 

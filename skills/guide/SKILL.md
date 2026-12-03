@@ -41,7 +41,7 @@ The AI owns 100% of suite topology, flow matching, and context-boundary hygiene 
    **On-Ramps (Starting Situations That Merge onto the Main Flow)**
    - **Something broke or numbers look suspicious:** `/diagnose` (deterministic reproduction first, number audit, one variable at a time) -> merge at `/granulate` or `/execute`, then close with `/calibrate`.
    - **Huge, foggy, multi-session effort too big for one window:** `/wayfind` (maps decision frontiers in `STATE.md`, breaks deadlocks with Oblique Strategies, produces decisions rather than premature deliverables) -> merge onto the Main Flow at `/frame` or `/granulate` once the fog clears.
-   - **Designing or rescuing a UI or interactive product:** `/craft-ui` (surface intent modes + 19 tactile laws) -> `/unslop` (Proposed 20-Item Ban List) -> `/sculpt` (`polish` / `harden`) -> `/audit`.
+   - **Designing, cloning, diagramming, deck-building, or rescuing any UI surface:** `/craft-ui` (web/apps, fixed-16:9 HTML decks, 54 editorial SVG & code-backed architecture diagrams, 3D scroll flights, 1:1/live-URL clones, `DESIGN.md` extraction, and 7-domain/component verification) -> `/unslop` (Proposed 20-Item Ban List) -> `/sculpt` (`polish` / `harden`) -> `/audit`.
    - **Blocked on facts inside another human's head:** `/ask-others` (non-leading async inquiry) -> bring the answers back into `/frame` or `/bet`.
    - **Raw pitch or timid prompt:** `/double-click` (zoom 100x deeper before spending effort) -> merge at `/frame`.
 
@@ -61,6 +61,7 @@ The AI owns 100% of suite topology, flow matching, and context-boundary hygiene 
    - `/compass`: deep 7-W orientation in time and space when you are lost inside a messy problem.
    - `/human`: mid-session clarity brake when output drifts into jargon or abstract fog.
    - `/checkpoint`: freeze `Abstract` + `Top 5` + `Bottom 3` + Drift Guard across sessions or harnesses.
+   - `/craft-ui`: 7-mode UI studio (web/apps, fixed-16:9 HTML decks, 54 SVG/code diagrams, 3D scroll worlds, site cloning, `DESIGN.md` extraction, component harnesses).
    - `/materialize`: propose and render concrete artifacts, prototypes, or visual decision surfaces.
    - `/sculpt`: 7 surgical editing verbs (`distill`, `bolder`, `quieter`, `clarify`, `delight`, `harden`, `polish`) for UI and prose.
    - `/teach`: learn a concept deeply across sessions without passive nodding.

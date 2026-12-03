@@ -10,6 +10,36 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REF_PATH_RE = re.compile(r"`(references/[A-Za-z0-9_./-]+\.md)`")
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+
+
+def lines_outside_fences(text: str) -> str:
+    """Return markdown lines outside fenced code blocks."""
+    kept: list[str] = []
+    active_fence: str | None = None
+    for line in text.splitlines():
+        match = FENCE_RE.match(line)
+        if match:
+            marker = match.group(1)
+            if active_fence is None:
+                active_fence = marker
+            elif active_fence == marker:
+                active_fence = None
+            continue
+        if active_fence is None:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def strip_frontmatter(text: str) -> str:
+    """Return markdown body after YAML frontmatter if present."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return text
+    for idx, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            return "\n".join(lines[idx + 1 :])
+    return text
 
 SHARED_SKILL_REFS: dict[str, tuple[str, Path]] = {
     "references/DECISION-SURFACE.md": ("materialize", Path("skills/materialize/references/DECISION-SURFACE.md")),
@@ -69,7 +99,10 @@ def compute_expected_sync_map(root: Path, skill_dir: Path) -> dict[Path, Path]:
         if src in scanned_sources or not src.is_file():
             continue
         scanned_sources.add(src)
-        text = src.read_text(encoding="utf-8")
+        raw_text = src.read_text(encoding="utf-8")
+        if src.name == "SKILL.md":
+            raw_text = strip_frontmatter(raw_text)
+        text = lines_outside_fences(raw_text)
         for match in REF_PATH_RE.finditer(text):
             ref_rel = match.group(1)
             canonical = resolve_canonical_source(root, skill_name, ref_rel)
